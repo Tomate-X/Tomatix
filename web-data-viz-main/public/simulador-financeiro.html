@@ -21,6 +21,10 @@
                 </div>
                <div class="info">
                     <h4 class="info-title descricao">Descubra o potencial da sua estufa</h4>
+                    <!--<p>
+                    Informe a área, a produção do último ciclo e o preço médio de venda. A calculadora identifica sua produtividade
+                    atual, compara o resultado com uma referência de 16,6 kg/m² (meta de referência de alta produtividade) e estima o potencial de produção e faturamento adicional da 
+                    sua estufa.</p> removendo o texto do início-->
                 </div>
             </div>
             <div class="input-and-label">
@@ -41,9 +45,7 @@
             <div class="calcular">
                 <button onclick="calcular()">Calcular</button>
             </div>
-         
-                 <a style="display: flex; flex-direction: row; justify-content: end; text-decoration: underline; color: red;" href="./index.html">Sair</a>
-           
+            <a style="display: flex; justify-content: end; text-decoration: underline; color: red;" href="index.html">Sair</a>
         </div>
         <div class="exibir">
             <span class="empty-state-title">Resultado:</span>
@@ -57,20 +59,26 @@
             </div>
         </div>
     </div>
+    </div>
 </body>
+
 </html>
 
 <script>
     let producaoReferencia = 10.0;
+
     function calcular() {
+
         let area = Number(ipt_area.value);
         let kg = Number(ipt_kg.value);
         let preco = Number(ipt_preco.value);
+
         let producaoAtual = (kg / area).toFixed(2);
         let producaoPotencial = area * producaoReferencia;
         let potencialKg = producaoPotencial - kg;
         let potencialPerc = ((potencialKg / kg) * 100).toFixed(2);
         let faturamentoPotencial = (potencialKg * preco).toFixed(2);
+
         if (preco < 0 || kg < 0 || area < 0) {
             alert("Insira um valor maior que zero.");
         } else if (preco == "" || kg == "" || area == "") {
@@ -87,5 +95,9 @@
             div_exibir.innerHTML = `Parabéns a sua produção está ótima! <br>
             Adquira nossa solução para garantir que continue assim!`;
         }
+        
+        
     }
+
+
 </script>

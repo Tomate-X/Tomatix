@@ -43,7 +43,7 @@
 
                     <div class="campo-grupo">
                         <label for="senha">Senha</label>
-                        <input type="text" id="senha" onkeyup="mascararSenha()" placeholder="Digite sua senha aqui">
+                        <input type="text" id="senha" placeholder="Digite sua senha aqui">
                     </div>
                     <div><a href="#" class="esqueci-senha">Esqueceu a senha?</a>
                     </div>
@@ -80,101 +80,175 @@
 </html>
 
 <script>
-    let senhaReal = "";
-        function mascararSenha() {
-            let valorDigitado = senha.value;
-            if (valorDigitado.length > senhaReal.length) {
-                let ultimoDigito = valorDigitado[valorDigitado.length - 1];
-                senhaReal += ultimoDigito;
-            } else if (valorDigitado.length < senhaReal.length) {
-                let novaSenha = "";
-                let x = 0;
-                while (x < valorDigitado.length) {
-                    novaSenha += senhaReal[x];
-                    x++;
-                }
-                senhaReal = novaSenha;
-            }
-            let asteriscos = "";
-            let y = 0;
-            while (y < senhaReal.length) {
-                asteriscos += "*";
-                y++;
-            }
-            senha.value = asteriscos;
+    // let senhaReal = "";
+    //     function mascararSenha() {
+    //         let valorDigitado = senha.value;
+    //         if (valorDigitado.length > senhaReal.length) {
+    //             let ultimoDigito = valorDigitado[valorDigitado.length - 1];
+    //             senhaReal += ultimoDigito;
+    //         } else if (valorDigitado.length < senhaReal.length) {
+    //             let novaSenha = "";
+    //             let x = 0;
+    //             while (x < valorDigitado.length) {
+    //                 novaSenha += senhaReal[x];
+    //                 x++;
+    //             }
+    //             senhaReal = novaSenha;
+    //         }
+    //         let asteriscos = "";
+    //         let y = 0;
+    //         while (y < senhaReal.length) {
+    //             asteriscos += "*";
+    //             y++;
+    //         }
+    //         senha.value = asteriscos;
+    //     }
+
+    //     function entrar() {
+    //         let emailUser = email.value;
+    //         let senhaUser = senhaReal;
+    //         let loginValido = 1;
+    //         let senhaValido = 1;
+    //         let emailValido = 1;
+    //         let countArroba = 0;
+    //         let pontoPosArroba = false;
+    //         let posicaoArroba = emailUser.indexOf('@');
+    //     for(let i = 0; i < emailUser.length; i++){
+    //         if(emailUser[i] == '@'){
+    //             countArroba++
+    //         }
+    //      if(countArroba == 1 && i > posicaoArroba && emailUser[i] == '.' && i != posicaoArroba + 1){
+    //             pontoPosArroba = true;
+    //         }
+    //     }
+    //     if (email == "") {
+    //         alert('Por favor, insira um email')
+    //     }
+    //     else if (posicaoArroba == -1){
+    //     alert(`O email informado não possui arroba`)
+    //     }
+    //     else if (posicaoArroba == 0){
+    //         alert(`O email não deve começar com arroba`)
+    //     }
+    //     else if (countArroba > 1){
+    //         alert(`O email deve ter apenas um arroba`)
+    //     }
+    //     else if (!pontoPosArroba){
+    //         alert(`O email deve ter '.' após o '@', e não pode estar ao lado '@.'`)
+    //     }
+    //     else if (emailUser.endsWith('.')){
+    //         alert(`O email não deve terminar com '.'`)
+    //     }
+    //         if (emailUser == "") {
+    //             loginValido = 0;
+    //             emailValido = 0;
+    //         }
+    //         if (senhaUser == "") {
+    //             loginValido = 0;
+    //             senhaValido = 0;
+    //         }
+    //         if (loginValido == 0 && emailValido == 0 && senhaValido == 0) {
+    //             alert("Por favor, preencha todos os campos!");
+    //         }
+    //         if (senhaUser == "") {
+    //         alert("Por favor, insira uma senha");
+    //         }
+    //         else if (emailUser != "fernando.brandao@email.com" && emailUser != "julia.araripe@email.com" && emailUser != "marcos.antonio@email.com") {
+    //             emailValido = 0;
+    //              alert("Usuário inválido ou inexistente!");
+    //         }
+    //         else if (emailValido == 1 && (senhaUser != "olhaarotina!" && senhaUser != "12345678" && senhaUser != "morangos!")) {
+    //             senhaValido = 0;
+    //              alert("Senha incorreta ou inválida!");
+    //         }
+    //         else if (senhaValido == 0 || emailValido == 0) {
+    //             alert("Por favor, entre com um usuário cadastrado!");
+    //         }
+    //          else {
+    //             let senhaCensurada = "";
+    //             let i = 0;
+    //             while (i < senhaUser.length) {
+    //                 senhaCensurada += "*";
+    //                 i++;
+    //             }
+    //             console.log("E-mail:", emailUser);
+    //             console.log("Senha:", senhaCensurada);
+    //             alert("Login efetuado com sucesso!");
+    //             linkLogin.href = "dashboard/Tela-Estufas/estufa.html";
+    //         }
+    //     }
+
+
+    //--------------------------------------------------------------------------------------------------------n
+    //----------------------------------------LIGAÇÃO COM A API-----------------------------------------------
+
+      function entrar() {
+        aguardar();
+
+        var emailVar = email_input.value;
+        var senhaVar = senha_input.value;
+
+        if (emailVar == "" || senhaVar == "") {
+            cardErro.style.display = "block"
+            mensagem_erro.innerHTML = "(Mensagem de erro para todos os campos em branco)";
+            finalizarAguardar();
+            return false;
+        }
+        else {
+            setInterval(sumirMensagem, 5000)
         }
 
-        function entrar() {
-            let emailUser = email.value;
-            let senhaUser = senhaReal;
-            let loginValido = 1;
-            let senhaValido = 1;
-            let emailValido = 1;
-            let countArroba = 0;
-            let pontoPosArroba = false;
-            let posicaoArroba = emailUser.indexOf('@');
-        for(let i = 0; i < emailUser.length; i++){
-            if(emailUser[i] == '@'){
-                countArroba++
+        console.log("FORM LOGIN: ", emailVar);
+        console.log("FORM SENHA: ", senhaVar);
+
+        fetch("/usuarios/autenticar", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                emailServer: emailVar,
+                senhaServer: senhaVar
+            })
+        }).then(function (resposta) {
+            console.log("ESTOU NO THEN DO entrar()!")
+
+            if (resposta.ok) {
+                console.log(resposta);
+
+                resposta.json().then(json => {
+                    console.log(json);
+                    console.log(JSON.stringify(json));
+                    sessionStorage.EMAIL_USUARIO = json.email;
+                    sessionStorage.NOME_USUARIO = json.nome;
+                    sessionStorage.ID_USUARIO = json.id;
+                    sessionStorage.AQUARIOS = JSON.stringify(json.aquarios)
+
+                    setTimeout(function () {
+                        window.location = "./dashboard/cards.html";
+                    }, 1000); // apenas para exibir o loading
+
+                });
+
+            } else {
+
+                console.log("Houve um erro ao tentar realizar o login!");
+
+                resposta.text().then(texto => {
+                    console.error(texto);
+                    finalizarAguardar(texto);
+                });
             }
-         if(countArroba == 1 && i > posicaoArroba && emailUser[i] == '.' && i != posicaoArroba + 1){
-                pontoPosArroba = true;
-            }
-        }
-        if (email == "") {
-            alert('Por favor, insira um email')
-        }
-        else if (posicaoArroba == -1){
-        alert(`O email informado não possui arroba`)
-        }
-        else if (posicaoArroba == 0){
-            alert(`O email não deve começar com arroba`)
-        }
-        else if (countArroba > 1){
-            alert(`O email deve ter apenas um arroba`)
-        }
-        else if (!pontoPosArroba){
-            alert(`O email deve ter '.' após o '@', e não pode estar ao lado '@.'`)
-        }
-        else if (emailUser.endsWith('.')){
-            alert(`O email não deve terminar com '.'`)
-        }
-            if (emailUser == "") {
-                loginValido = 0;
-                emailValido = 0;
-            }
-            if (senhaUser == "") {
-                loginValido = 0;
-                senhaValido = 0;
-            }
-            if (loginValido == 0 && emailValido == 0 && senhaValido == 0) {
-                alert("Por favor, preencha todos os campos!");
-            }
-            if (senhaUser == "") {
-            alert("Por favor, insira uma senha");
-            }
-            else if (emailUser != "fernando.brandao@email.com" && emailUser != "julia.araripe@email.com" && emailUser != "marcos.antonio@email.com") {
-                emailValido = 0;
-                 alert("Usuário inválido ou inexistente!");
-            }
-            else if (emailValido == 1 && (senhaUser != "olhaarotina!" && senhaUser != "12345678" && senhaUser != "morangos!")) {
-                senhaValido = 0;
-                 alert("Senha incorreta ou inválida!");
-            }
-            else if (senhaValido == 0 || emailValido == 0) {
-                alert("Por favor, entre com um usuário cadastrado!");
-            }
-             else {
-                let senhaCensurada = "";
-                let i = 0;
-                while (i < senhaUser.length) {
-                    senhaCensurada += "*";
-                    i++;
-                }
-                console.log("E-mail:", emailUser);
-                console.log("Senha:", senhaCensurada);
-                alert("Login efetuado com sucesso!");
-                linkLogin.href = "dashboard/Tela-Estufas/estufa.html";
-            }
-        }
+
+        }).catch(function (erro) {
+            console.log(erro);
+        })
+
+        return false;
+    }
+
+    function sumirMensagem() {
+        cardErro.style.display = "none"
+    }
+
     </script>
