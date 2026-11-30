@@ -6,7 +6,7 @@
     <title>Tomatix - Cadastro</title>
     <link rel="stylesheet" href="Tela-Cadastro/style.css">
 </head>
-<body>
+<body onload="listar()">
     <main class="main">       
                                                 <!--Navbar e Header-->
         <div class="navbar">
@@ -28,6 +28,13 @@
             <div class="foto-container">
                 <div>
                     <img src="Tela-Cadastro/assets/logo-branco.png" class="logo-branco">
+                </div>
+            </div>
+
+            <!--Card de erro-->
+            <div class="alerta_erro">
+                <div class="card_erro" id="cardErro">
+                    <span id="mensagem_erro"></span>
                 </div>
             </div>
 
@@ -89,6 +96,8 @@
             <p class="copy">© 2026 TOMATIX. Todos os direitos reservados.</p>
         </footer>
     </main>
+    </body>
+</html>
 
     <!--Script para controlar os campos-->
     <script>
@@ -238,11 +247,11 @@
 
     //Recupere o valor da nova input pelo nome do id
     // Agora vá para o método fetch logo abaixo
-    var nomeVar = nome_input.value;
-    var emailVar = email_input.value;
-    var senhaVar = senha_input.value;
-    var confirmacaoSenhaVar = confirmacao_senha_input.value;
-    var codigoVar = codigo_input.value;
+    var nomeVar = nome_input.value.trim();
+    var emailVar = email_input.value.trim();
+    var senhaVar = senha_input.value.trim();
+    var confirmacaoSenhaVar = confirmacao_senha_input.value.trim();
+    var codigoVar = codigo_input.value.trim();
     var idEmpresaVincular
 
     // Verificando se há algum campo em branco
@@ -343,5 +352,4 @@
   }
 </script>
 
-</body>
-</html>
+
