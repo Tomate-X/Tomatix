@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tomatix - Login</title>
     <link rel="stylesheet" href="Tela-Login/style.css">
+
+    <script src="./js/sessao.js"></script> <!--Importante para a seção de login funcionar-->
+
 </head>
 <body>
     <main class="main">
@@ -38,15 +41,22 @@
 
                     <div class="campo-grupo">
                         <label for="email">E-mail</label>
-                        <input type="text" id="email" placeholder="Digite seu e-mail aqui">
+                        <input type="text" id="email_input" placeholder="Digite seu e-mail aqui">
                     </div>
 
                     <div class="campo-grupo">
                         <label for="senha">Senha</label>
-                        <input type="text" id="senha" placeholder="Digite sua senha aqui">
+                        <input type="text" id="senha_input" placeholder="Digite sua senha aqui">
                     </div>
                     <div><a href="#" class="esqueci-senha">Esqueceu a senha?</a>
                     </div>
+
+                    <div class="alerta_erro">
+                        <div class="card_erro" id="cardErro">
+                            <span id="mensagem_erro"></span>
+                        </div>
+                    </div>
+
                         <div class="btns-linha">
                     <div class="btns-login">
                         <a href="#" id="linkLogin" style="flex: 1; text-decoration: none;"><button onclick="entrar()" class="btn">Login</button></a>
@@ -55,6 +65,14 @@
                     </div>
                 </div>
             </div>
+
+            <!--div de erros e loading-->
+            <div id="div_aguardar" class="loading-div">
+                <img src="./assets/circle-loading.gif" id="loading-gif">
+            </div>
+            
+            <div id="div_erros_login"></div>
+
         </div>
 
       <footer>
@@ -185,8 +203,8 @@
       function entrar() {
         aguardar();
 
-        var emailVar = email_input.value;
-        var senhaVar = senha_input.value;
+        var emailVar = email_input.value.trim();
+        var senhaVar = senha_input.value.trim();
 
         if (emailVar == "" || senhaVar == "") {
             cardErro.style.display = "block"
@@ -222,7 +240,7 @@
                     sessionStorage.EMAIL_USUARIO = json.email;
                     sessionStorage.NOME_USUARIO = json.nome;
                     sessionStorage.ID_USUARIO = json.id;
-                    sessionStorage.AQUARIOS = JSON.stringify(json.aquarios)
+                    //sessionStorage.AQUARIOS = JSON.stringify(json.aquarios) não usamos aqui
 
                     setTimeout(function () {
                         window.location = "./dashboard/cards.html";
