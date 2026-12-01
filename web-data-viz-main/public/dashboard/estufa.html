@@ -4,34 +4,45 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Estufas - Tomatix</title>
-    <link rel="stylesheet" href="estufa.css">
+    <link rel="stylesheet" href="Tela-Estufas/estufa.css">
+
+    <!--Scripts necessários para o funcionamento da dashboard-->
+    <script src="../js/sessao.js"></script>
+    <script src="./../js/alerta.js"></script> 
 </head>
-<body>
+<body onload="validarSessao()">
+
     <!-- Container Pai da Dashboard -->
     <div class="dashboard" style="background-color: #F4F6F2;">
       
       <!-- 1. Menu Lateral -->
       <div class="menu-lateral">
         <div>
-          <div class="logo-div">
-            <img src="../../Site-Institucional/assets/Logo Branca Tomatix.svg" alt="Logo Tomatix" class="logo">
-          </div>
+            <div class="logo-div">
+            	<img src="../Site-Institucional/assets/Logo Branca Tomatix.svg" alt="Logo Tomatix" class="logo">
+            </div>
           
           <div class="btns-container">
-            <a href="../Tela-Estufas/estufa.html" class="menu-buttons">
+            <a href="estufa.html" class="menu-buttons">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house preview-icon"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
               Home
             </a>
-            <a href="../Tela-Dashboard-Alertas/dashboardAlertas.html" class="menu-buttons"> 
+            <a href="dashboardAlertas.html" class="menu-buttons"> 
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock preview-icon"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
               Registro
             </a>
+            <div class="menu-buttons" onclick="limparSessao()">
+                <h3>Sair</h3>
+            </div>
           </div>
+
+          
+
         </div>
      
         <div class="user">
           <div>FB</div>
-          <p>Olá,<br> <span>Fernando Brandão</span></p>
+          <p>Olá,<br> <span id="b_usuario">usuário</span></p>
         </div>
       </div>
 
@@ -61,10 +72,10 @@
         <!-- Card Estufa 01 -->
          <div class="barra-verde"></div>
         <div class="card-estufa">
-            <a href="../LeituraLuminosidade-Dashboard/dashboardLeitura.html">
+            <a href="dashboardLeitura.html">
                 <div class="card-info-esquerda">
                     <div class="card-titulo-container">
-                        <img src="../../Site-Institucional/assets/ICONE-PLANTA.png" alt="icone-planta">
+                        <img src="../Site-Institucional/assets/ICONE-PLANTA.png" alt="icone-planta">
                         <h4>Estufa 01</h4>
                     </div>
                     <div class="card-metrica">
@@ -77,10 +88,10 @@
         <!-- Card Estufa 02 -->
      
         <div class="card-estufa">
-            <a href="../LeituraLuminosidade-Dashboard/dashboardLeitura.html">
+            <a href="dashboardLeitura.html">
                 <div class="card-info-esquerda">
                     <div class="card-titulo-container">
-                        <img src="../../Site-Institucional/assets/ICONE-PLANTA.png" alt="icone-planta">
+                        <img src="../Site-Institucional/assets/ICONE-PLANTA.png" alt="icone-planta">
                         <h4>Estufa 02</h4>
                     </div>
                     <div class="card-metrica">
@@ -97,10 +108,10 @@
         <!-- Card Estufa 03 -->
          <div class="barra-verde"></div>
         <div class="card-estufa">
-            <a href="../LeituraLuminosidade-Dashboard/dashboardLeitura.html">
+            <a href="dashboardLeitura.html">
                 <div class="card-info-esquerda">
                     <div class="card-titulo-container">
-                        <img src="../../Site-Institucional/assets/ICONE-PLANTA.png" alt="icone-planta">
+                        <img src="../Site-Institucional/assets/ICONE-PLANTA.png" alt="icone-planta">
                         <h4>Estufa 03</h4>
                     </div>
                     <div class="card-metrica">

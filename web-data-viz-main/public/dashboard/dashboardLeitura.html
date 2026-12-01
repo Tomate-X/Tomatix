@@ -5,11 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tomatix - Dashboard Alertas</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="LeituraLuminosidade-Dashboard/style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!--Scripts necessários para o funcionamento da dashboard-->
+    <script src="../js/sessao.js"></script>
+    <script src="./../js/alerta.js"></script> 
+
 </head>
 
-<body>
+<body onload="validarSessao()">
 
 <div class="main">
     <div class="dashboard">
@@ -18,25 +23,29 @@
       <div class="menu-lateral">
 
         <div>
-          <div class="logo-div">
-            <a href="../../Site-Institucional/index.html">
-              <img src="../../Site-Institucional/assets/Logo Branca Tomatix.svg" alt="Tomatix" class="logo">
-            </a>
-          </div>
+            <div class="logo-div">
+            	<a href="../Site-Institucional/index.html">
+            	  <img src="../Site-Institucional/assets/Logo Branca Tomatix.svg" alt="Tomatix" class="logo">
+            	</a>
+            </div>
 
           <div class="btns-container">
-            <a class="menu-buttons" href="../Tela-Estufas/estufa.html">
+            <a class="menu-buttons" href="estufa.html">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
               Home</a>
-            <a class="menu-buttons" href="../Tela-Dashboard-Alertas/dashboardAlertas.html">
+            <a class="menu-buttons" href="dashboardAlertas.html">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
               Registro</a>
+              <div class="menu-buttons" onclick="limparSessao()">
+                <h3>Sair</h3>
+            </div>
           </div>
+
         </div>
         
         <div class="user">
           <div>FB</div>
-          <p>Olá,<br> <span>Fernando Brandão</span></p>
+          <p>Olá,<br> <span id="b_usuario">usuário</span></p>
         </div>
       </div>
        
