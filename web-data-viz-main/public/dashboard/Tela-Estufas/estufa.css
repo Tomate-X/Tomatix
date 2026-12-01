@@ -159,7 +159,7 @@ color: #6F7D73;
 /* Menu Lateral */
 .menu-lateral{
     background-color: #006b35;
-    width: 20%;
+    width: 16.5%;
     min-height: 100vh; /* garante que a navbar vai cobrir a tela toda*/
     display: flex;
     flex-direction: column;
