@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tomatix - Cadastro</title>
     <link rel="stylesheet" href="Tela-Cadastro/style.css">
+
+     <script src="./js/sessao.js"></script> <!--precisa para guardar a seção-->
+
 </head>
 <body onload="listar()">
     <main class="main">       
@@ -44,38 +47,42 @@
                 <p>Crie agora mesmo a sua conta</p>
                 
                 <div class="campo-grupo">
-                    <label for="nomefull">Nome completo</label>
+                    <label for="nome_input">Nome completo</label>
                     <input type="text" id="nome_input" placeholder="Digite seu nome aqui">
                 </div>
 
                 <div class="campo-grupo">
-                    <label for="token">Token:</label> 
+                    <label for="codigo_input">Token:</label> 
                     <input type="text" id="codigo_input" placeholder="Digite o token vinculado a sua empresa aqui">
                 </div>
 
                 <div class="campo-grupo">
-                    <label for="email">Email:</label> 
+                    <label for="email_input">Email:</label> 
                     <input type="text" id="email_input" placeholder="Digite seu email aqui"> <!-- Mudado para text -->
                 </div>
 
                 <!--Campo senha-->
                 <div class="senhas-linha">
                     <div class="campo-grupo">
-                        <label for="senha" >Senha:</label>
-                        <input type="text" id="senha_input" placeholder="Digite sua senha aqui"> <!-- Mudado para text -->
+                        <label for="senha_input" >Senha:</label>
+                        <input type="password" id="senha_input" placeholder="Digite sua senha aqui"> <!-- Mudado para text -->
                     </div>
                     <div class="campo-grupo">
                         <label for="senhachk">Confirmar senha:</label>
-                        <input type="text" id="confirmacao_senha_input" placeholder="Digite sua senha novamente"> <!-- Mudado para text -->
+                        <input type="password" id="confirmacao_senha_input" placeholder="Digite sua senha novamente"> <!-- Mudado para text -->
                     </div>
                 </div>
                 
                 <!--Botão Criar conta-->
                 <div class="btns-login">
-                    <a href="#" id="linkLogin" style="flex: 1; text-decoration: none;"><button onclick="cadastrar()"id="btn-enviar" class="btn">Criar conta</button></a>
+                    <!-- <a href="#" id="linkLogin" style="flex: 1; text-decoration: none;">-->
+                    <button onclick="cadastrar()"id="btn-enviar" class="btn">Criar conta</button></a> 
                 </div>
             </div> 
         </div>
+
+        <div id="div_aguardar" style="display:none"></div>
+        <div id="div_erros_login" style="display:none"></div>
 
         <!--Footer-->
         <footer>
@@ -243,12 +250,12 @@
   let listaEmpresasCadastradas = [];
 
   function cadastrar() {
-     //aguardar();
+    // aguardar();
 
     //Recupere o valor da nova input pelo nome do id
     // Agora vá para o método fetch logo abaixo
-    var nomeVar = nome_input.value.trim();
-    var emailVar = email_input.value.trim();
+    var nomeVar = nome_input.value.trim(); //usamos trim() aqui para remover os espaços em branco da input
+    var emailVar = email_input.value.trim().toLowerCase();
     var senhaVar = senha_input.value.trim();
     var confirmacaoSenhaVar = confirmacao_senha_input.value.trim();
     var codigoVar = codigo_input.value.trim();

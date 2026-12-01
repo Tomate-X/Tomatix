@@ -6,8 +6,8 @@ function buscarPorId(id) {
   return database.executar(instrucaoSql);
 }
 
-function listar() {
-  var instrucaoSql = `SELECT id, razaoSocial, cnpj, token FROM EMPRESA`;
+function listar() {   //ALIAS adicionado ao token para a API funcionar de forma nativa
+  var instrucaoSql = `SELECT id, razaoSocial, cnpj, token AS codigo_ativacao FROM EMPRESA`;
 
   return database.executar(instrucaoSql);
 }
