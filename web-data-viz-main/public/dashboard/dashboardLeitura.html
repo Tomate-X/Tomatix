@@ -115,164 +115,170 @@
 
 </html>
 <script>
-// Os ids do HTML já viram variáveis globais (igual ao fasesTomate)
-let div_result1 = faixa1;
-let div_result2 = faixa2;
-let div_result3 = faixa3;
-let div_result4 = faixa4;
-let div_result5 = faixa5;
+// // Os ids do HTML já viram variáveis globais (igual ao fasesTomate)
+// let div_result1 = faixa1;
+// let div_result2 = faixa2;
+// let div_result3 = faixa3;
+// let div_result4 = faixa4;
+// let div_result5 = faixa5;
 
-let div_leitura = leituraValor;
-let div_card = cardLeitura;
+// let div_leitura = leituraValor;
+// let div_card = cardLeitura;
 
-// Leituras de PPFD ao longo do dia (sensor)
-const leiturasDia = [75, 80, 85, 70, 65, 60, 75, 85, 90, 95, 80, 75, 70, 72, 80, 88, 82, 78, 74, 80, 85, 90, 75, 70];
+// // Leituras de PPFD ao longo do dia (sensor)
+// const leiturasDia = [75, 80, 85, 70, 65, 60, 75, 85, 90, 95, 80, 75, 70, 72, 80, 88, 82, 78, 74, 80, 85, 90, 75, 70];
 
-// Leitura atual do sensor (troque pelo valor vindo do Arduino/API)
-const leituraAtual = 70;
-const leituraTexto = "70";
+// // Leitura atual do sensor (troque pelo valor vindo do Arduino/API)
+// const leituraAtual = 70;
+// const leituraTexto = "70";
 
-let grafico1 = new Chart(myChart, {
-      type: 'line',
-      data: {
-        labels: ['01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00', '00:00'],
-        datasets: [
-        {
-          label: 'Leitura de PPFD',
-          data: leiturasDia,
-          borderColor: 'rgba(0, 128, 0, 1)',
-          backgroundColor: 'rgba(0, 128, 0, 1)',
-          borderWidth: 4
-        },
-        {
-          label: 'Limite superior',
-          data: [],
-          borderColor: 'rgba(226, 181, 44, 0.55)',
-          backgroundColor: 'rgba(226, 181, 44, 0.55)',
-          borderWidth: 3
-        },
-        {
-          label: 'Limite inferior',
-          data: [],
-          borderColor: 'rgba(226, 181, 44, 0.55)',
-          backgroundColor: 'rgba(226, 181, 44, 0.55)',
-          borderWidth: 3
-        },
-        {
-          label: 'Limite critico1',
-          data: [],
-          borderColor: 'rgba(200, 74, 62, 0.55)',
-          backgroundColor: 'rgba(200, 74, 62, 0.55)',
-          borderWidth: 3
-        },
-        {
-          label: 'Limite critico2',
-          data: [],
-          borderColor: 'rgba(200, 74, 62, 0.55)',
-          backgroundColor: 'rgba(200, 74, 62, 0.55)',
-          borderWidth: 3
-        }
-      ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: {
-            display: false
-          }
-        },
-        scales: {
-          x: {
-            ticks: {
-              minRotation: 45,
-              maxRotation: 45
-            }
-          },
-          y: {
-            min: 20,
-            max: 120
-          }
-        }
-      }
-  });
+// let grafico1 = new Chart(myChart, {
+//       type: 'line',
+//       data: {
+//         labels: ['01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00', '00:00'],
+//         datasets: [
+//         {
+//           label: 'Leitura de PPFD',
+//           data: leiturasDia,
+//           borderColor: 'rgba(0, 128, 0, 1)',
+//           backgroundColor: 'rgba(0, 128, 0, 1)',
+//           borderWidth: 4
+//         },
+//         {
+//           label: 'Limite superior',
+//           data: [],
+//           borderColor: 'rgba(226, 181, 44, 0.55)',
+//           backgroundColor: 'rgba(226, 181, 44, 0.55)',
+//           borderWidth: 3
+//         },
+//         {
+//           label: 'Limite inferior',
+//           data: [],
+//           borderColor: 'rgba(226, 181, 44, 0.55)',
+//           backgroundColor: 'rgba(226, 181, 44, 0.55)',
+//           borderWidth: 3
+//         },
+//         {
+//           label: 'Limite critico1',
+//           data: [],
+//           borderColor: 'rgba(200, 74, 62, 0.55)',
+//           backgroundColor: 'rgba(200, 74, 62, 0.55)',
+//           borderWidth: 3
+//         },
+//         {
+//           label: 'Limite critico2',
+//           data: [],
+//           borderColor: 'rgba(200, 74, 62, 0.55)',
+//           backgroundColor: 'rgba(200, 74, 62, 0.55)',
+//           borderWidth: 3
+//         }
+//       ]
+//       },
+//       options: {
+//         responsive: true,
+//         maintainAspectRatio: false,
+//         plugins: {
+//           legend: {
+//             display: false
+//           }
+//         },
+//         scales: {
+//           x: {
+//             ticks: {
+//               minRotation: 45,
+//               maxRotation: 45
+//             }
+//           },
+//           y: {
+//             min: 20,
+//             max: 120
+//           }
+//         }
+//       }
+//   });
 
-// Preenche as linhas de limite do gráfico (um valor para cada hora)
-// a = crítico abaixo (linha vermelha de baixo)
-// b = alerta abaixo (linha amarela de baixo)
-// c = alerta elevado (linha amarela de cima)
-// d = crítico elevado (linha vermelha de cima)
-function atualizarLinhas(a, b, c, d) {
-  let linhaCriticoBaixo = [];
-  let linhaMin = [];
-  let linhaMax = [];
-  let linhaCriticoAlto = [];
+// // Preenche as linhas de limite do gráfico (um valor para cada hora)
+// // a = crítico abaixo (linha vermelha de baixo)
+// // b = alerta abaixo (linha amarela de baixo)
+// // c = alerta elevado (linha amarela de cima)
+// // d = crítico elevado (linha vermelha de cima)
+// function atualizarLinhas(a, b, c, d) {
+//   let linhaCriticoBaixo = [];
+//   let linhaMin = [];
+//   let linhaMax = [];
+//   let linhaCriticoAlto = [];
 
-  for (let i = 0; i < 24; i++) {
-    linhaCriticoBaixo.push(a);
-    linhaMin.push(b);
-    linhaMax.push(c);
-    linhaCriticoAlto.push(d);
-  }
+//   for (let i = 0; i < 24; i++) {
+//     linhaCriticoBaixo.push(a);
+//     linhaMin.push(b);
+//     linhaMax.push(c);
+//     linhaCriticoAlto.push(d);
+//   }
 
-  grafico1.data.datasets[1].data = linhaMax;
-  grafico1.data.datasets[2].data = linhaMin;
-  grafico1.data.datasets[3].data = linhaCriticoBaixo;
-  grafico1.data.datasets[4].data = linhaCriticoAlto;
-  grafico1.update();
-}
+//   grafico1.data.datasets[1].data = linhaMax;
+//   grafico1.data.datasets[2].data = linhaMin;
+//   grafico1.data.datasets[3].data = linhaCriticoBaixo;
+//   grafico1.data.datasets[4].data = linhaCriticoAlto;
+//   grafico1.update();
+// }
 
-function atualizarFaixas(fase) {
-  let a = 0;
-  let b = 0;
-  let c = 0;
-  let d = 0;
+// function atualizarFaixas(fase) {
+//   let a = 0;
+//   let b = 0;
+//   let c = 0;
+//   let d = 0;
 
-  // Limites de PPFD de cada fase
-  if (fase == "muda") {
-    a = 45;
-    b = 69;
-    c = 93;
-    d = 115;
-  } else if (fase == "vegetativa") {
-    a = 115;
-    b = 162;
-    c = 185;
-    d = 230;
-  } else {
-    a = 175;
-    b = 254;
-    c = 347;
-    d = 400;
-  }
+//   // Limites de PPFD de cada fase
+//   if (fase == "muda") {
+//     a = 45;
+//     b = 69;
+//     c = 93;
+//     d = 115;
+//   } else if (fase == "vegetativa") {
+//     a = 115;
+//     b = 162;
+//     c = 185;
+//     d = 230;
+//   } else {
+//     a = 175;
+//     b = 254;
+//     c = 347;
+//     d = 400;
+//   }
 
-  // Textos dos cards de faixa
-  div_result1.innerHTML = "<=" + a;
-  div_result2.innerHTML = "> " + a + " & <" + b;
-  div_result3.innerHTML = ">=" + b + " & <" + c;
-  div_result4.innerHTML = ">=" + c + " & <=" + d;
-  div_result5.innerHTML = "> " + d;
+//   // Textos dos cards de faixa
+//   div_result1.innerHTML = "<=" + a;
+//   div_result2.innerHTML = "> " + a + " & <" + b;
+//   div_result3.innerHTML = ">=" + b + " & <" + c;
+//   div_result4.innerHTML = ">=" + c + " & <=" + d;
+//   div_result5.innerHTML = "> " + d;
 
-  // Cor da leitura atual
-  let cor = "faixa-alerta";
-  if (leituraAtual < a || leituraAtual > d) {
-    cor = "faixa-critico";
-  } else if (leituraAtual >= b && leituraAtual <= c) {
-    cor = "faixa-adequado";
-  }
+//   // Cor da leitura atual
+//   let cor = "faixa-alerta";
+//   if (leituraAtual < a || leituraAtual > d) {
+//     cor = "faixa-critico";
+//   } else if (leituraAtual >= b && leituraAtual <= c) {
+//     cor = "faixa-adequado";
+//   }
 
-  div_leitura.innerHTML = leituraTexto;
-  div_card.className = "leitura-atual " + cor;
+//   div_leitura.innerHTML = leituraTexto;
+//   div_card.className = "leitura-atual " + cor;
 
-  // Linhas de limite no gráfico
-  atualizarLinhas(a, b, c, d);
-}
+//   // Linhas de limite no gráfico
+//   atualizarLinhas(a, b, c, d);
+// }
 
-function selecionarFase() {
-  const fase = fasesTomate.value;
-  atualizarFaixas(fase);
-}
+// function selecionarFase() {
+//   const fase = fasesTomate.value;
+//   atualizarFaixas(fase);
+// }
 
-// Ao carregar a página, aplica a fase selecionada
-atualizarFaixas(fasesTomate.value);
+// // Ao carregar a página, aplica a fase selecionada
+// atualizarFaixas(fasesTomate.value);
+
+ //--------------------------------------------------------------------------------------------------------n
+  //----------------------------------------LIGAÇÃO COM A API-----------------------------------------------
+
+
+
 </script>
