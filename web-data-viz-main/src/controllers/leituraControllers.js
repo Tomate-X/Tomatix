@@ -4,9 +4,9 @@ function buscarUltimasLeituras(req, res) {
     const limite_linhas = 24; // pegamos 24 pois lemos PPFD por hora
     var idSensor = req.params.idSensor;
 
-    leituraModel.buscarLeituraTempoReal(idSensor, limite_linhas)
+    leituraModel.buscarUltimasLeituras(idSensor, limite_linhas)
     .then(function (resultado) {
-        if (resultado.length > 1){
+        if (resultado.length > 0){
             res.status(200).json(resultado);
         } else {
             res.status(204).send("Nenhum resultado encontrado!")
@@ -20,15 +20,15 @@ function buscarUltimasLeituras(req, res) {
 
 }
 
-function buscarLeiturasTempoReal(rq, res) {
+function buscarLeiturasTempoReal(req, res) {
     var idSensor = req.params.idSensor;
 
     leituraModel.buscarLeituraTempoReal(idSensor)
     .then(function (resultado) {
-        if (resultado.length > 1){
+        if (resultado.length > 0){
             res.status(200).json(resultado);
         } else {
-            res.stasus(204).send("Nenhum resultado atual encontrado!")
+            res.status(204).send("Nenhum resultado atual encontrado!")
         }
     })
     .catch(function (erro) {
