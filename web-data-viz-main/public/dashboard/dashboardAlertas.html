@@ -14,7 +14,7 @@
 
 </head>
 
-<body onload="validarSessao()">
+<body >
 
 <div class="main">
                           <!--Gráfico-->
@@ -70,9 +70,9 @@
                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-leaf preview-icon "><path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20"/><path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13"/></svg>
             <select name="estufasTomate" id="estufasTomate" onchange="selecionarestufa()">
               <option value="" disabled selected>Selecione uma estufa</option>
-              <option value="muda">Estufa Mudas - #m01es</option>
-              <option value="vegetativa">Estufa Vegetativa - #v01es</option>
-              <option value="reprodutiva">Estufa Reprodutiva - #r01es</option>
+              <option value="1">Estufa Mudas - #m01es</option>
+              <option value="2">Estufa Vegetativa - #v01es</option>
+              <option value="3">Estufa Reprodutiva - #r01es</option>
             </select>
             </div> 
           </div>
@@ -86,7 +86,7 @@
             <div class="kpis leitura">
               <div class="stats">
                 <p class="kpi-title">TOTAL DE ALERTAS SEMANA</p>
-                <p class="kpi-dado">22</p>
+                <p id="kpi_total"></p>
                 <p class="kpi-title">ALERTAS</p>
               </div>
             </div>
@@ -94,15 +94,15 @@
             <div class="kpis leitura cuidado">
               <div class="stats">
                 <p class="kpi-title">ALERTAS EM ESTADO DE CUIDADO</p>
-                <p class="kpi-dado">13</p>
+                <p id="kpi_cuidado"></p>
                 <p class="kpi-title">ALERTAS</p>
               </div>
             </div>
 
             <div class="kpis leitura critico">
               <div class="stats">
-                <p class="kpi-title">ALERTAS EM ESTADO CRÍTICO</p>
-                <p class="kpi-dado">9</p>
+                <p class="kpi-title">ALERTAS EM ESTADO DE CRÍTICO</p>
+                <p id="kpi_critico"></p>
                 <p class="kpi-title">ALERTAS</p>
               </div>
             </div>
@@ -116,8 +116,6 @@
 
           </div>
         </div>
-      
-        
     </div>
 </div>
 
@@ -139,18 +137,18 @@ const reprodutivaAlertasCriticos = [2, 1, 1, 3, 2, 4, 1];
 let grafico1 = new Chart(ctx, {
       type: 'bar',
       data: {
-        labels: ['18/10', '19/10', '20/10', '21/10', '22/10', '23/10', '24/10'],
+        labels: [],
         datasets: [
           {
             label: 'Alertas em estado de cuidado',
-            data: [2, 4, 1, 2, 1, 2, 1],
+            data: [],
             backgroundColor: 'rgba(226, 181, 44 )',
             borderColor: 'rgba(226, 181, 44 )',
             borderWidth: 1
           },
           {
             label: 'Alertas em estado crítico',
-            data: [2, 1, 1, 1, 2, 1, 1],
+            data: [],
             backgroundColor: 'rgba(200, 74, 62 )',
             borderColor: 'rgba(200, 74, 62 )',
             borderWidth: 1
@@ -169,26 +167,84 @@ let grafico1 = new Chart(ctx, {
 }
   });
 
-function selecionarestufa(){
-  const estufa = estufasTomate.value
-  console.log(estufa)
-
-  if(estufa =='muda'){
-    grafico1.data.datasets[0].data = mudasAlertasCuidado
-    grafico1.data.datasets[1].data = mudasAlertasCriticos
-    grafico1.update()
-  }
-  if(estufa == 'vegetativa'){
-    grafico1.data.datasets[0].data = vegetativaAlertasCuidado
-    grafico1.data.datasets[1].data = vegetativaAlertasCriticos
-    grafico1.update()
-  }
-  if(estufa == 'reprodutiva'){
-    grafico1.data.datasets[0].data = reprodutivaAlertasCuidado
-    grafico1.data.datasets[1].data = reprodutivaAlertasCriticos
-    grafico1.update()
-    
-  }
+  function selecionarestufa() {
+  var idEstufa = estufasTomate.value;
+  carregarKpis(idEstufa);
+  carregarGrafico(idEstufa);
 }
+
+function carregarKpis(idEstufa) {
+  fetch(`/registros/kpis/${idEstufa}`)
+    .then(function (resposta) {
+      if (resposta.status == 200) {
+        resposta.json().then(function (json) {
+          kpi_total.innerHTML = json[0].total;
+          kpi_cuidado.innerHTML = json[0].cuidado;
+          kpi_critico.innerHTML = json[0].critico;
+        });
+      } else {
+        // 204 = sem dados: zera os KPIs
+        kpi_total.innerHTML = 0;
+        kpi_cuidado.innerHTML = 0;
+        kpi_critico.innerHTML = 0;
+      }
+    })
+    .catch(function (erro) {
+      console.log("Erro ao carregar KPIs: ", erro);
+    });
+}
+
+function carregarGrafico(idEstufa) {
+  fetch(`/registros/semana/${idEstufa}`)
+    .then(function (resposta) {
+      if (resposta.status == 200) {
+        resposta.json().then(function (json) {
+          var dias = [];
+          var cuidado = [];
+          var critico = [];
+
+          for (var i = 0; i < json.length; i++) {
+            dias.push(json[i].dia);
+            cuidado.push(json[i].cuidado);
+            critico.push(json[i].critico);
+          }
+
+          grafico1.data.labels = dias;
+          grafico1.data.datasets[0].data = cuidado;
+          grafico1.data.datasets[1].data = critico;
+          grafico1.update();
+        });
+      } else {
+        grafico1.data.labels = [];
+        grafico1.data.datasets[0].data = [];
+        grafico1.data.datasets[1].data = [];
+        grafico1.update();
+      }
+    })
+    .catch(function (erro) {
+      console.log("Erro ao carregar gráfico: ", erro);
+    });
+}
+// function selecionarestufa(){
+//   const estufa = estufasTomate.value
+//   console.log(estufa)
+
+//   if(estufa =='muda'){
+//     grafico1.data.datasets[0].data = mudasAlertasCuidado
+//     grafico1.data.datasets[1].data = mudasAlertasCriticos
+//     grafico1.update()
+//   }
+//   if(estufa == 'vegetativa'){
+//     grafico1.data.datasets[0].data = vegetativaAlertasCuidado
+//     grafico1.data.datasets[1].data = vegetativaAlertasCriticos
+//     grafico1.update()
+//   }
+//   if(estufa == 'reprodutiva'){
+//     grafico1.data.datasets[0].data = reprodutivaAlertasCuidado
+//     grafico1.data.datasets[1].data = reprodutivaAlertasCriticos
+//     grafico1.update()
+    
+//   }
+// }
 
 </script>
