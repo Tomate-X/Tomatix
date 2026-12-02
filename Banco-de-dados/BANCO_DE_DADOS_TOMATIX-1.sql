@@ -2,13 +2,6 @@ create database tomatix;
 
 use tomatix;
 
-
-GRANT INSERT ON tomatix.LEITURA_LUMINOSIDADE TO 'tomatix_insert'@'localhost';
-
-
-CREATE DATABASE IF NOT EXISTS tomatix;
-USE tomatix;
-
 CREATE TABLE EMPRESA(
 id INT PRIMARY KEY AUTO_INCREMENT,
 razaoSocial VARCHAR(100) NOT NULL,
@@ -45,7 +38,7 @@ CREATE TABLE ESTUFA(
 id INT PRIMARY KEY AUTO_INCREMENT,
 tipoFase VARCHAR(45) NOT NULL,
 CONSTRAINT ch_fase_estufa CHECK (tipoFase IN ('mudas','vegetativa','reprodutiva')),
-identificador CHAR(5) NOT NULL,
+identificador CHAR(45) NOT NULL,
 fk_empresa INT NOT NULL,
 FOREIGN KEY (fk_empresa) REFERENCES EMPRESA (id)
 );
@@ -73,9 +66,15 @@ id INT PRIMARY KEY AUTO_INCREMENT,
 registro VARCHAR(45) NOT NULL,
 CONSTRAINT ch_registro_tipo CHECK (registro IN ('cuidado','critico')),
 fk_leitura INT NOT NULL,
-FOREIGN KEY (fk_leitura) REFERENCES LEITURA_LUMINOSIDADE (id),
-fk_estufa INT NOT NULL,
-FOREIGN KEY (fk_estufa) REFERENCES ESTUFA (id)
+FOREIGN KEY (fk_leitura) REFERENCES LEITURA_LUMINOSIDADE (id)
+);
+
+CREATE TABLE MENSAGEM_CADASTRO(
+id INT PRIMARY KEY AUTO_INCREMENT,
+dtEnvio DATETIME DEFAULT current_timestamp NOT NULL,
+nome VARCHAR(75) NOT NULL,
+email VARCHAR(75) NOT NULL,
+descricao VARCHAR(450) NOT NULL
 );
 
 -- 1. Inserir Empresa
@@ -94,9 +93,9 @@ INSERT INTO USUARIO (nome, email, senha, fk_empresa) VALUES
 
 -- 4. Inserir Estufas
 INSERT INTO ESTUFA (tipoFase, identificador, fk_empresa) VALUES
-('mudas', 'm01es', 1),
-('vegetativa', 'v01es', 1),
-('reprodutiva', 'r01es', 1);
+('mudas', 'mudas01', 1),
+('vegetativa', 'vegetativa01', 1),
+('reprodutiva', 'reprodutiva01', 1);
 
 -- 5. Inserir Sensores
 INSERT INTO SENSOR (numeroSerie, statusSensor, fk_estufa) VALUES
@@ -105,42 +104,42 @@ INSERT INTO SENSOR (numeroSerie, statusSensor, fk_estufa) VALUES
 ('547100', 'ativo', 3);
 
 -- Inserindo dados na tabela registro
-INSERT INTO REGISTRO (registro, fk_leitura, fk_estufa) VALUES 
+INSERT INTO REGISTRO (registro, fk_leitura) VALUES 
 -- SEGUNDA-FEIRA
-('cuidado', 1, 1), 
-('cuidado', 2, 1), 
-('critico', 3, 1), 
-('critico', 4, 1),
+('cuidado', 1), 
+('cuidado', 2), 
+('critico', 3), 
+('critico', 4),
 
 -- TERÇA-FEIRA
-('cuidado', 5, 1), 
-('cuidado', 6, 1), 
-('cuidado', 7, 1), 
-('cuidado', 8, 1), 
-('critico', 9, 1),
+('cuidado', 5), 
+('cuidado', 6), 
+('cuidado', 7), 
+('cuidado', 8), 
+('critico', 9),
 
 -- QUARTA-FEIRA 
-('cuidado', 10, 1), 
-('critico', 11, 1),
+('cuidado', 10), 
+('critico', 11),
 
 -- QUINTA-FEIRA 
-('cuidado', 12, 1), 
-('cuidado', 13, 1), 
-('critico', 14, 1),
+('cuidado', 12), 
+('cuidado', 13), 
+('critico', 14),
 
 -- SEXTA-FEIRA 
-('cuidado', 15, 1), 
-('critico', 16, 1), 
-('critico', 17, 1),
+('cuidado', 15), 
+('critico', 16), 
+('critico', 17),
 
 -- SÁBADO 
-('cuidado', 18, 1), 
-('cuidado', 19, 1), 
-('critico', 20, 1),
+('cuidado', 18), 
+('cuidado', 19), 
+('critico', 20),
 
 -- DOMINGO 
-('cuidado', 21, 1), 
-('critico', 22, 1); 
+('cuidado', 21), 
+('critico', 22); 
 
 
 -- SELECT USUARIO, EMPRESA E ENDERECO
@@ -193,3 +192,4 @@ ON R.fk_leitura = L.id
  FROM ESTUFA AS E
  JOIN SENSOR AS S
  ON S.fk_estufa = E.id;
+ 

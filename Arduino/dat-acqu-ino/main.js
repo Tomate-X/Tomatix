@@ -29,19 +29,25 @@ const serial = async (
     ).promise();
 
     // lista as portas seriais disponíveis e procura pelo Arduino
-    const portaCaminho = 'COM8'
+    const portas = await serialport.SerialPort.list();
+    const portaArduino = portas.find((porta) => porta.vendorId == 2341 && porta.productId == 43);
+    if (!portaArduino) {
+        throw new Error('O arduino não foi encontrado em nenhuma porta serial');
+    }
 
     // configura a porta serial com o baud rate especificado
     const arduino = new serialport.SerialPort(
         {
-            path: portaCaminho,
+            path: portaArduino.path,
             baudRate: SERIAL_BAUD_RATE
         }
     );
 
+
+
     // evento quando a porta serial é aberta
     arduino.on('open', () => {
-        console.log(`A leitura do arduino foi iniciada na porta ${portaCaminho} utilizando Baud Rate de ${SERIAL_BAUD_RATE}`);
+        console.log(`A leitura do arduino foi iniciada na porta ${portaArduino.path} utilizando Baud Rate de ${SERIAL_BAUD_RATE}`);
     });
 
     // processa os dados recebidos do Arduino
