@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tomatix - Login</title>
+    <link rel="stylesheet" href="Tela-Login/style.css">
+
+    <script src="./js/sessao.js"></script> <!--Importante para a seção de login funcionar-->
+
+</head>
+<body>
+    <main class="main">
+        <!-- Navbar -->
+        <div class="navbar">
+            <a href="index.html">
+                <img src="Tela-Login/assets/logo-padrao.svg" class="logo-nav">
+            </a>
+            <div class="nav-items">
+                <a href="simulador-financeiro.html">Calculadora</a>
+                <a href="index.html">Sobre nós</a>
+                <a href="index.html#contato">Contato</a>
+                <div class="btns-nav">
+                    <a href="login.html"><button class="btn-branco">Login</button></a>
+                <a href="cadastro.html"><button class="btn">Cadastro</button></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="login-container">
+            <div class="foto-container">
+                <div>
+                    <img src="Tela-Login/assets/logo-branco.png" class="logo-branco">
+                </div>
+            </div>
+            <!--Campos de login-->
+            <div class="login-content">
+                <div class="div-cadastro" id="divLogin">
+                    <h2>Bem vindo de volta!</h2>
+                    <p>Por favor entre na sua conta</p>
+
+                    <div class="campo-grupo">
+                        <label for="email">E-mail</label>
+                        <input type="text" id="email_input" placeholder="Digite seu e-mail aqui">
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label for="senha">Senha</label>
+                        <input type="password" id="senha_input" placeholder="Digite sua senha aqui">
+                    </div>
+                    <div><a href="#" class="esqueci-senha">Esqueceu a senha?</a>
+                    </div>
+
+                    <div class="alerta_erro">
+                        <div class="card_erro" id="cardErro">
+                            <span id="mensagem_erro"></span>
+                        </div>
+                    </div>
+
+                        <div class="btns-linha">
+                    <div class="btns-login">
+                        <a href="#" id="linkLogin" style="flex: 1; text-decoration: none;"><button onclick="entrar()" class="btn">Login</button></a>
+                        <a href="cadastro.html" style="flex: 1; text-decoration: none;"><button onclick="" class="btn-branco">Criar Conta</button></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--div de erros e loading-->
+            <div id="div_aguardar" class="loading-div">
+                <!-- <img src="./assets/circle-loading.gif" id="loading-gif"> -->
+            </div>
+            
+            <div id="div_erros_login"></div>
+
+        </div>
+
+      <footer>
+        <div class="footer" id="footer">
+            <img src="Tela-Login/assets/logo-branco.png" alt="logo-footer" />
+            <div class="footer-content">
+                <div class="footer-coluna">
+                    <a href="index.html#sobre-nos">Produto</a>
+                    <a href="index.html#sobre-nos">Sobre nós</a>
+                </div>
+                <div class="footer-coluna">
+                    <a href="index.html#empresa">Empresa</a>
+                    <a href="index.html#contato">Contato</a>
+                </div>
+            </div>
+        </div>
+        <div class="hr"></div>
+
+        <p class="copy">© 2026 TOMATIX. Todos os direitos reservados.</p>
+    </footer>
+    </main>
+</body>
+</html>
+
+<script>
+    // let senhaReal = "";
+    //     function mascararSenha() {
+    //         let valorDigitado = senha.value;
+    //         if (valorDigitado.length > senhaReal.length) {
+    //             let ultimoDigito = valorDigitado[valorDigitado.length - 1];
+    //             senhaReal += ultimoDigito;
+    //         } else if (valorDigitado.length < senhaReal.length) {
+    //             let novaSenha = "";
+    //             let x = 0;
+    //             while (x < valorDigitado.length) {
+    //                 novaSenha += senhaReal[x];
+    //                 x++;
+    //             }
+    //             senhaReal = novaSenha;
+    //         }
+    //         let asteriscos = "";
+    //         let y = 0;
+    //         while (y < senhaReal.length) {
+    //             asteriscos += "*";
+    //             y++;
+    //         }
+    //         senha.value = asteriscos;
+    //     }
+
+    //     function entrar() {
+    //         let emailUser = email.value;
+    //         let senhaUser = senhaReal;
+    //         let loginValido = 1;
+    //         let senhaValido = 1;
+    //         let emailValido = 1;
+    //         let countArroba = 0;
+    //         let pontoPosArroba = false;
+    //         let posicaoArroba = emailUser.indexOf('@');
+    //     for(let i = 0; i < emailUser.length; i++){
+    //         if(emailUser[i] == '@'){
+    //             countArroba++
+    //         }
+    //      if(countArroba == 1 && i > posicaoArroba && emailUser[i] == '.' && i != posicaoArroba + 1){
+    //             pontoPosArroba = true;
+    //         }
+    //     }
+    //     if (email == "") {
+    //         alert('Por favor, insira um email')
+    //     }
+    //     else if (posicaoArroba == -1){
+    //     alert(`O email informado não possui arroba`)
+    //     }
+    //     else if (posicaoArroba == 0){
+    //         alert(`O email não deve começar com arroba`)
+    //     }
+    //     else if (countArroba > 1){
+    //         alert(`O email deve ter apenas um arroba`)
+    //     }
+    //     else if (!pontoPosArroba){
+    //         alert(`O email deve ter '.' após o '@', e não pode estar ao lado '@.'`)
+    //     }
+    //     else if (emailUser.endsWith('.')){
+    //         alert(`O email não deve terminar com '.'`)
+    //     }
+    //         if (emailUser == "") {
+    //             loginValido = 0;
+    //             emailValido = 0;
+    //         }
+    //         if (senhaUser == "") {
+    //             loginValido = 0;
+    //             senhaValido = 0;
+    //         }
+    //         if (loginValido == 0 && emailValido == 0 && senhaValido == 0) {
+    //             alert("Por favor, preencha todos os campos!");
+    //         }
+    //         if (senhaUser == "") {
+    //         alert("Por favor, insira uma senha");
+    //         }
+    //         else if (emailUser != "fernando.brandao@email.com" && emailUser != "julia.araripe@email.com" && emailUser != "marcos.antonio@email.com") {
+    //             emailValido = 0;
+    //              alert("Usuário inválido ou inexistente!");
+    //         }
+    //         else if (emailValido == 1 && (senhaUser != "olhaarotina!" && senhaUser != "12345678" && senhaUser != "morangos!")) {
+    //             senhaValido = 0;
+    //              alert("Senha incorreta ou inválida!");
+    //         }
+    //         else if (senhaValido == 0 || emailValido == 0) {
+    //             alert("Por favor, entre com um usuário cadastrado!");
+    //         }
+    //          else {
+    //             let senhaCensurada = "";
+    //             let i = 0;
+    //             while (i < senhaUser.length) {
+    //                 senhaCensurada += "*";
+    //                 i++;
+    //             }
+    //             console.log("E-mail:", emailUser);
+    //             console.log("Senha:", senhaCensurada);
+    //             alert("Login efetuado com sucesso!");
+    //             linkLogin.href = "dashboard/Tela-Estufas/estufa.html";
+    //         }
+    //     }
+
+
+    //--------------------------------------------------------------------------------------------------------n
+    //----------------------------------------LIGAÇÃO COM A API-----------------------------------------------
+
+      function entrar() {
+        aguardar();
+
+        var emailVar = email_input.value.trim();
+        var senhaVar = senha_input.value.trim();
+
+        if (emailVar == "" || senhaVar == "") {
+            cardErro.style.display = "block"
+            mensagem_erro.innerHTML = "(Mensagem de erro para todos os campos em branco)";
+            finalizarAguardar();
+            return false;
+        }
+        else {
+            setInterval(sumirMensagem, 5000)
+        }
+
+        console.log("FORM LOGIN: ", emailVar);
+        console.log("FORM SENHA: ", senhaVar);
+
+        fetch("/usuarios/autenticar", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                emailServer: emailVar,
+                senhaServer: senhaVar
+            })
+        }).then(function (resposta) {
+            console.log("ESTOU NO THEN DO entrar()!")
+
+            if (resposta.ok) {
+                console.log(resposta);
+
+                resposta.json().then(json => {
+                    console.log(json);
+                    console.log(JSON.stringify(json));
+                    sessionStorage.EMAIL_USUARIO = json.email;
+                    sessionStorage.NOME_USUARIO = json.nome;
+                    sessionStorage.ID_USUARIO = json.id;
+                    //sessionStorage.AQUARIOS = JSON.stringify(json.aquarios) não usamos aqui
+
+                    setTimeout(function () {
+                        window.location = "./dashboard/estufa.html";
+                    }, 1000); // apenas para exibir o loading
+
+                });
+
+            } else {
+
+                console.log("Houve um erro ao tentar realizar o login!");
+
+                resposta.text().then(texto => {
+                    console.error(texto);
+                    finalizarAguardar(texto);
+                });
+            }
+
+        }).catch(function (erro) {
+            console.log(erro);
+        })
+
+        return false;
+    }
+
+    function sumirMensagem() {
+        cardErro.style.display = "none"
+    }
+
+    </script>
