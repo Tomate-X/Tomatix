@@ -254,3 +254,18 @@ body {
 .divH1{
     padding: 0px 40px 10px 10px;
 }
+
+/* Leitura crítica */
+.valor-critico {
+    background-color: #c84a3e ;
+}
+
+/* Leitura em alerta */
+.valor-alerta {
+    background-color: #e2b52c ;
+}
+
+/* Leitura adequada */
+.valor-adequado {
+    background-color: #009b50 ;
+}

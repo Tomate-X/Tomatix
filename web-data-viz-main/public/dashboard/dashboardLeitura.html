@@ -73,7 +73,11 @@
         <!-- Leitura atual (a cor muda pelo JS) -->
         <div class="leitura-atual faixa-alerta" id="cardLeitura">
           <p class="kpi-title">Leitura atual</p>
-          <p class="leitura-valor" id="leituraValor">172,8</p>
+          <div style="display: flex; justify-content: space-between;">
+            <p class="leitura-valor" id="leituraValor">172,8</p>
+            <img src="../assets/sun (1).png" alt="" style="width: 4%;margin-right: 20px;">
+
+          </div>
           <p class="kpi-title">PPFD - (Potencial Fotossintético da Planta)</p>
         </div>  
         
@@ -589,7 +593,42 @@ function atualizarGrafico() {
 
 // Atualiza o número grande do card "Leitura atual"
 function atualizarLeituraAtual(ppfd) {
-    leituraValor.innerHTML = Number(ppfd).toFixed(1).replace(".", ",");
+
+    let valor = Number(ppfd);
+
+    // Atualiza o número na tela
+    leituraValor.innerHTML = valor.toFixed(1).replace(".", ",");
+
+    // Remove as cores anteriores
+    cardLeitura.classList.remove(
+        "valor-critico",
+        "valor-alerta",
+        "valor-adequado"
+    );
+
+    // Verifica em qual faixa o valor se encontra
+    if (valor <= 45) {
+
+        cardLeitura.classList.add("valor-critico");
+
+    } else if (valor > 45 && valor < 69) {
+
+        cardLeitura.classList.add("valor-alerta");
+
+    } else if (valor >= 69 && valor < 93) {
+
+        cardLeitura.classList.add("valor-adequado");
+
+    } else if (valor >= 93 && valor <= 115) {
+
+        cardLeitura.classList.add("valor-alerta");
+
+    } else if (valor > 115) {
+
+        cardLeitura.classList.add("valor-critico");
+
+    }
+
 }
 
 // inicia tudo quando a página abre
