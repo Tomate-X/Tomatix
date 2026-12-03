@@ -1,7 +1,7 @@
 var database = require("../database/config");
 function cadastrar(nome, email, telefone, mensagem) {
     var instrucaoSql = `
-    INSERT INTO CONTATO (nome, email, telefone, descricao) VALUES
+    INSERT INTO MENSAGEM_CADASTRO (nome, email, telefone, descricao) VALUES
     ('${nome}', '${email}', '${telefone}', '${mensagem}')
     `;
 
