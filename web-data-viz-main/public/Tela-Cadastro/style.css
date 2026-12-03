@@ -238,8 +238,8 @@ footer {
   color: black;
   width: 230px;
   position: fixed;
-  border-radius: 4px;
-  border: #ED145B 3px solid;
+  border-radius: 15px;
+  border: #27801b 3px solid;
   padding: 10px;
   margin-right: 10%;
 }
