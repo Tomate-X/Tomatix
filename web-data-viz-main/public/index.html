@@ -214,7 +214,35 @@
         }
 
         else {
-            alert(`Sua mensagem foi enviada com sucesso. Agradecemos o contato`)
+            fetch("/contatos/cadastrar", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify( {
+                    nomeServer: nome,
+                    emailServer: email,
+                    telefoneServer: telefone,
+                    mensagemServer: mensagem
+                })
+            })
+            .then(function (resposta) {
+                if (resposta.ok) {
+                    alert(`Sua mensagem foi enviada com sucesso. Agradecemos o contato`)
+                    ipt_nomeContato.value = "";
+                    ipt_emailContato.value = "";
+                    ipt_telefoneContato.value = "";
+                    ipt_mensagemContato.value = "";
+                } else {
+                    alert("Houve um erro ao tentar enviar a mensagem. Tente novamente mais tarde")
+                }
+            })
+            .catch(function (erro) {
+                console.log(erro) 
+                    console.log("Erro na requisição ", erro);
+                    alert("Erro de conexão com o servidor") 
+            });
+            
         }
 
        
