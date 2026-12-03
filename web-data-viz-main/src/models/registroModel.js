@@ -8,8 +8,8 @@ function buscarKpis(idEstufa) {
             COUNT(CASE WHEN r.registro = 'cuidado' THEN 1 END) AS cuidado,
             COUNT(CASE WHEN r.registro = 'critico' THEN 1 END) AS critico
         FROM REGISTRO r
-            INNER JOIN LEITURA_LUMINOSIDADE l ON r.fk_leitura = l.id
-            INNER JOIN SENSOR s ON l.fk_sensor = s.id
+            JOIN LEITURA_LUMINOSIDADE l ON r.fk_leitura = l.id
+            JOIN SENSOR s ON l.fk_sensor = s.id
         WHERE s.fk_estufa = ${idEstufa}
             AND l.dtHora >= DATE_SUB(NOW(), INTERVAL 7 DAY);
     `;
@@ -38,7 +38,17 @@ function buscarAlertasPorDia(idEstufa) {
     return database.executar(instrucaoSql);
 }
 
+function buscarTipoDeEstufa(idEstufa){
+    var instrucaoSql = `
+        SELECT tipoFase FROM ESTUFA
+            WHERE id = ${idEstufa}
+    `
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}
+
 module.exports = {
     buscarKpis,
-    buscarAlertasPorDia
+    buscarAlertasPorDia,
+    buscarTipoDeEstufa
 };

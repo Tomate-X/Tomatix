@@ -2,9 +2,9 @@ var leituraModel = require("../models/leituraModel");
 
 function buscarUltimasLeituras(req, res) {
     const limite_linhas = 24; // pegamos 24 pois lemos PPFD por hora
-    var idSensor = req.params.idSensor;
+    var idEstufa = req.params.idEstufa;
 
-    leituraModel.buscarUltimasLeituras(idSensor, limite_linhas)
+    leituraModel.buscarUltimasLeituras(idEstufa, limite_linhas)
     .then(function (resultado) {
         if (resultado.length > 0){
             res.status(200).json(resultado);
@@ -21,9 +21,9 @@ function buscarUltimasLeituras(req, res) {
 }
 
 function buscarLeiturasTempoReal(req, res) {
-    var idSensor = req.params.idSensor;
+    var idEstufa = req.params.idEstufa;
 
-    leituraModel.buscarLeituraTempoReal(idSensor)
+    leituraModel.buscarLeituraTempoReal(idEstufa)
     .then(function (resultado) {
         if (resultado.length > 0){
             res.status(200).json(resultado);

@@ -20,11 +20,14 @@ var usuarioRouter = require("./src/routes/usuarios");
 var avisosRouter = require("./src/routes/avisos");
 var medidasRouter = require("./src/routes/medidas");
 var aquariosRouter = require("./src/routes/aquarios");
+
+
 var empresasRouter = require("./src/routes/empresas");
 
 var leiturasRouter = require("./src/routes/leituras");
 var registrosRouter = require('./src/routes/registros')
 var contatosRouter = require("./src/routes/contatos")
+var estufasRouter = require('./src/routes/estufas')
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
@@ -42,6 +45,8 @@ app.use("/leituras", leiturasRouter);
 app.use("/registros", registrosRouter);
 app.use("/contatos", contatosRouter)
 
+app.use("/registros", registrosRouter);  
+app.use("/estufas", estufasRouter)
 
 
 

@@ -242,8 +242,7 @@ body {
 
 /* ===== Gráfico ===== */
 .res {
-    position: relative;
-    height: 45vh;
+    height: 40vh;
 }
 
 .metricas{

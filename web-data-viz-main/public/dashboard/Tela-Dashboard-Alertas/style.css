@@ -285,7 +285,7 @@ margin: 0;
     display: flex;
     flex-direction: column;
 }
-.kpi-dado{
+#kpi_critico, #kpi_cuidado, #kpi_total{
     font-size: 36px;
     font-weight: 700;
     padding-top: 10px;
