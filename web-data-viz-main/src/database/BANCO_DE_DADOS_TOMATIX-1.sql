@@ -164,7 +164,7 @@ JOIN ENDERECO AS EN
 ON EN.fk_empresa = E.id;
 
 -- SELECT VIEW
-select * from v_usuario_empresa_endereco;
+SELECT * FROM v_usuario_empresa_endereco;
 
 -- SELECT LEITURA LUMINOSIDADE E REGISTRO
 SELECT 
@@ -174,7 +174,8 @@ FROM LEITURA_LUMINOSIDADE AS L
 JOIN REGISTRO AS R
 ON R.fk_leitura = L.id;
 
--- SELECT LEITURA_LUMINOSIDADE, REGISTRO E ESTUFA
+-- CREATE VIEW LEITURA_LUMINOSIDADE, REGISTRO E ESTUFA
+CREATE VIEW v_leitura_registro_estufa
 SELECT 
 L.ppfd as 'PPFD',
 R.registro as 'REGISTRO DE ALERTAS',
@@ -185,6 +186,9 @@ JOIN REGISTRO AS R
 ON R.fk_leitura = L.id
  JOIN ESTUFA AS E
  ON R.fk_estufa = E.id;
+
+ -- SELECT VIEW
+ SELECT * FROM v_leitura_registro_estufa;
  
  -- SELECT ESTUFA COM SENSOR
  SELECT 
