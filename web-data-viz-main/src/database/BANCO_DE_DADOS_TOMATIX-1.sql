@@ -142,7 +142,8 @@ INSERT INTO REGISTRO (registro, fk_leitura) VALUES
 ('critico', 22); 
 
 
--- SELECT USUARIO, EMPRESA E ENDERECO
+-- CREATE VIEW USUARIO, EMPRESA E ENDERECO
+create view v_usuario_empresa_endereco as
 select U.id as 'ID',
 U.nome as 'NOME',
 U.email as 'EMAIL',
@@ -161,6 +162,9 @@ FROM USUARIO AS U
 ON U.fk_empresa = E.id
 JOIN ENDERECO AS EN 
 ON EN.fk_empresa = E.id;
+
+-- SELECT VIEW
+select * from v_usuario_empresa_endereco;
 
 -- SELECT LEITURA LUMINOSIDADE E REGISTRO
 SELECT 
