@@ -206,6 +206,59 @@
         var emailVar = email_input.value.trim();
         var senhaVar = senha_input.value.trim();
 
+        let loginValido = 1;
+             let senhaValido = 1;
+             let emailValido = 1;
+             let countArroba = 0;
+             let pontoPosArroba = false;
+             let posicaoArroba = emailVar.indexOf('@');
+         for(let i = 0; i < emailVar.length; i++){
+             if(emailVar[i] == '@'){
+                 countArroba++
+             }
+          if(countArroba == 1 && i > posicaoArroba && emailVar[i] == '.' && i != posicaoArroba + 1){
+                 pontoPosArroba = true;
+             }
+         }
+         
+         if (posicaoArroba == -1){
+         cardErro.style.display = "block"
+            mensagem_erro.innerHTML = (`O email informado não possui arroba`)
+            finalizarAguardar();
+            return false;
+         }
+         else if (posicaoArroba == 0){
+             cardErro.style.display = "block"
+            mensagem_erro.innerHTML = (`O email não deve começar com arroba`)
+            finalizarAguardar();
+            return false;
+         }
+         else if (countArroba > 1){
+             cardErro.style.display = "block"
+            mensagem_erro.innerHTML = (`O email deve ter apenas um arroba`)
+            finalizarAguardar();
+            return false;
+         }
+         else if (!pontoPosArroba){
+             cardErro.style.display = "block"
+            mensagem_erro.innerHTML = (`O email deve ter '.' após o '@', e não pode estar ao lado '@.'`)
+            finalizarAguardar();
+            return false;
+         }
+         else if (emailVar.endsWith('.')){
+             cardErro.style.display = "block"
+            mensagem_erro.innerHTML = (`O email não deve terminar com '.'`)
+            finalizarAguardar();
+            return false;
+         }
+             if (loginValido == 0 && emailValido == 0 && senhaValido == 0) {
+                 cardErro.style.display = "block"
+            mensagem_erro.innerHTML = ("Por favor, preencha todos os campos!")
+            finalizarAguardar();
+            return false;
+             }
+          
+
         if (emailVar == "" || senhaVar == "") {
             cardErro.style.display = "block"
             mensagem_erro.innerHTML = "(Mensagem de erro para todos os campos em branco)";

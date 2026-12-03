@@ -37,7 +37,8 @@
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
               Registro</a>
               <div class="menu-buttons" onclick="limparSessao()">
-                <h3>Sair</h3>
+                <svg xmlns="http://w3.org" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                <a>Sair</a>
             </div>
           </div>
 
@@ -81,27 +82,27 @@
         <div class="faixas">
           <div class="faixa faixa-critico">
             <p class="faixa-nome">Crítico abaixo</p>
-            <p class="faixa-valor" id="faixa1"></p>
+            <p class="faixa-valor" id="faixa1"> <= 45</p>
             <p class="faixa-nome">PPFD</p>
           </div>
           <div class="faixa faixa-alerta">
             <p class="faixa-nome">Alerta abaixo</p>
-            <p class="faixa-valor" id="faixa2"></p>
+            <p class="faixa-valor" id="faixa2"> >45 & <69 </p>
             <p class="faixa-nome">PPFD</p>
           </div>
           <div class="faixa faixa-adequado">
             <p class="faixa-nome">Adequado</p>
-            <p class="faixa-valor" id="faixa3"></p>
+            <p class="faixa-valor" id="faixa3">>=69 & <93 </p>
             <p class="faixa-nome">PPFD</p>
           </div>
           <div class="faixa faixa-alerta">
             <p class="faixa-nome">Alerta elevado</p>
-            <p class="faixa-valor" id="faixa4"></p>
+            <p class="faixa-valor" id="faixa4">>=93 & <=115 </p>
             <p class="faixa-nome">PPFD</p>
           </div>
           <div class="faixa faixa-critico">
             <p class="faixa-nome">Crítico elevado</p>
-            <p class="faixa-valor" id="faixa5"></p>
+            <p class="faixa-valor" id="faixa5">>115 </p>
             <p class="faixa-nome">PPFD</p>
           </div>
         </div>
