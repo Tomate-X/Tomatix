@@ -313,3 +313,107 @@ ON R.fk_leitura = L.id
 use tomatix_local;
  select * from usuario;
  SELECT id, nome, email, fk_empresa as empresaId FROM USUARIO WHERE email = 'm@gmail.com' AND senha = '123';
+
+-- ============================================================
+-- VIEWS ADICIONADAS PARA A APRESENTAÇÃO (EXPLICAÇÕES EM PORTUGUÊS)
+-- Estas views usam apenas SQL básico (SELECT, JOIN, COUNT, DATE_FORMAT, DATE)
+-- e servem para facilitar a demonstração das queries durante a banca.
+-- Elas são opcionais: o app não depende delas, mas ajudam a mostrar dados
+-- rapidamente no MySQL.
+-- ============================================================
+
+-- vw_estufas: lista estufas com o nome da empresa
+-- Uso: SELECT * FROM vw_estufas WHERE fk_empresa = 1;
+CREATE OR REPLACE VIEW vw_estufas AS
+SELECT
+    e.id,
+    e.identificador,
+    e.tipoFase,
+    e.fk_empresa,
+    emp.razaoSocial AS empresa
+FROM ESTUFA e
+    INNER JOIN EMPRESA emp ON e.fk_empresa = emp.id;
+
+-- vw_leituras_por_estufa: todas as leituras com referência à estufa e ao sensor
+-- Uso: SELECT * FROM vw_leituras_por_estufa WHERE fk_estufa = 1 ORDER BY dtHora DESC LIMIT 24;
+CREATE OR REPLACE VIEW vw_leituras_por_estufa AS
+SELECT
+    l.id,
+    l.dtHora,
+    l.ppfd,
+    l.fk_sensor AS sensor_id,
+    s.fk_estufa
+FROM LEITURA_LUMINOSIDADE l
+    INNER JOIN SENSOR s ON l.fk_sensor = s.id;
+
+-- vw_leituras_tempo_real: leitura mais recente por estufa
+-- Uso: SELECT * FROM vw_leituras_tempo_real WHERE fk_estufa = 1;
+CREATE OR REPLACE VIEW vw_leituras_tempo_real AS
+SELECT
+    l.id,
+    l.ppfd,
+    l.dtHora,
+    s.fk_estufa
+FROM LEITURA_LUMINOSIDADE l
+    INNER JOIN SENSOR s ON l.fk_sensor = s.id
+    INNER JOIN (
+        SELECT s2.fk_estufa AS estufa, MAX(l2.id) AS maxid
+        FROM LEITURA_LUMINOSIDADE l2
+            INNER JOIN SENSOR s2 ON l2.fk_sensor = s2.id
+        GROUP BY s2.fk_estufa
+    ) mx ON mx.maxid = l.id AND mx.estufa = s.fk_estufa;
+
+-- vw_leituras_por_hora: média por hora (base para gráfico de 24h)
+-- Uso: SELECT * FROM vw_leituras_por_hora WHERE fk_estufa = 1 AND dia = (SELECT MAX(dia) FROM vw_leituras_por_hora WHERE fk_estufa = 1) ORDER BY hora;
+CREATE OR REPLACE VIEW vw_leituras_por_hora AS
+SELECT
+    s.fk_estufa,
+    DATE(l.dtHora) AS dia,
+    DATE_FORMAT(l.dtHora, '%H:00') AS hora,
+    AVG(l.ppfd) AS ppfd_medio,
+    MAX(l.id) AS ultima_leitura
+FROM LEITURA_LUMINOSIDADE l
+    INNER JOIN SENSOR s ON l.fk_sensor = s.id
+GROUP BY s.fk_estufa, DATE(l.dtHora), DATE_FORMAT(l.dtHora, '%H:00');
+
+-- vw_alertas_por_dia: quantidade de alertas por dia, por estufa
+-- Uso: SELECT * FROM vw_alertas_por_dia WHERE fk_estufa = 1 ORDER BY dia;
+CREATE OR REPLACE VIEW vw_alertas_por_dia AS
+SELECT
+    s.fk_estufa,
+    DATE(l.dtHora) AS dia,
+    DATE_FORMAT(l.dtHora, '%d/%m') AS dia_formatado,
+    COUNT(CASE WHEN r.registro = 'cuidado' THEN 1 END) AS cuidado,
+    COUNT(CASE WHEN r.registro = 'critico' THEN 1 END) AS critico
+FROM REGISTRO r
+    INNER JOIN LEITURA_LUMINOSIDADE l ON r.fk_leitura = l.id
+    INNER JOIN SENSOR s ON l.fk_sensor = s.id
+GROUP BY s.fk_estufa, DATE(l.dtHora), DATE_FORMAT(l.dtHora, '%d/%m');
+
+-- vw_kpis_alertas: KPIs gerais por estufa (total, cuidado, critico)
+-- Uso: SELECT * FROM vw_kpis_alertas WHERE fk_estufa = 1;
+CREATE OR REPLACE VIEW vw_kpis_alertas AS
+SELECT
+    s.fk_estufa,
+    COUNT(r.id) AS total,
+    COUNT(CASE WHEN r.registro = 'cuidado' THEN 1 END) AS cuidado,
+    COUNT(CASE WHEN r.registro = 'critico' THEN 1 END) AS critico
+FROM REGISTRO r
+    INNER JOIN LEITURA_LUMINOSIDADE l ON r.fk_leitura = l.id
+    INNER JOIN SENSOR s ON l.fk_sensor = s.id
+GROUP BY s.fk_estufa;
+
+-- Exemplos de uso:
+-- SELECT * FROM vw_estufas WHERE fk_empresa = 1;
+-- SELECT * FROM vw_leituras_por_estufa WHERE fk_estufa = 1 ORDER BY dtHora DESC LIMIT 24;
+-- SELECT * FROM vw_leituras_tempo_real WHERE fk_estufa = 1;
+-- SELECT * FROM vw_leituras_por_hora WHERE fk_estufa = 1 ORDER BY dia, hora;
+-- SELECT * FROM vw_alertas_por_dia WHERE fk_estufa = 1 ORDER BY dia;
+-- SELECT * FROM vw_kpis_alertas WHERE fk_estufa = 1;
+
+
+select * from vw_leituras_tempo_real where fk_estufa = 1;
+select * from vw_leituras_por_hora where fk_estufa =1 order by dia, hora;
+select * from vw_leituras_por_hora where fk_estufa =1 order by dia;
+select * from vw_leituras_por_estufa where fk_estufa = 1 order by dtHora desc;
+select * from vw_kpis_alertas where fk_estufa = 1;
