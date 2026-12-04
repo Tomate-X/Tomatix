@@ -1,9 +1,10 @@
 var leituraModel = require("../models/leituraModel");
 
-function buscarLeiturasDoDia(req, res) {
+function buscarUltimasLeituras(req, res) {
+    const limite_linhas = 24; // pegamos 24 pois queremos as últimas 24 leituras
     var idEstufa = req.params.idEstufa;
 
-    leituraModel.buscarLeiturasDoDia(idEstufa)
+    leituraModel.buscarUltimasLeituras(idEstufa, limite_linhas)
     .then(function (resultado) {
         if (resultado.length > 0){
             res.status(200).json(resultado);
@@ -13,9 +14,10 @@ function buscarLeiturasDoDia(req, res) {
     })
     .catch(function (erro) {
         console.log(erro)
-            console.log("Erro ao buscar leituras do dia ", erro.sqlMessage);
+            console.log("Erro ao buscar ultimas leituras ", erro.sqlMessage);
             res.status(500).json(erro.sqlMessage);
     });
+
 }
 
 function buscarLeiturasTempoReal(req, res) {
@@ -37,7 +39,6 @@ function buscarLeiturasTempoReal(req, res) {
 }
 
 module.exports = {
-    buscarLeiturasDoDia,
+    buscarUltimasLeituras,
     buscarLeiturasTempoReal
 };
-

@@ -21,9 +21,9 @@ const serial = async (
     let poolBancoDados = mysql.createPool(
         {
             host: 'localhost',
-            user: 'thiago',
+            user: 'aluno',
             password: 'sptech',
-            database: 'tomatix_local',
+            database: 'tomatix',
             port: 3306 //mudar para 3307 caso for testar na VM
         }
     ).promise();
@@ -43,20 +43,31 @@ const serial = async (
     //USAR O ARDUINO DA NATHALIA
 
 
-    // lista as portas seriais disponíveis e procura pelo Arduino
-    const portaCaminho = 'COM7'
+    // lista as portas seriais disponíveis e procura pelo Arduino -- do matheus
+    const portas = await serialport.SerialPort.list();
+    const portaArduino = portas.find((porta) => porta.vendorId == 2341 && porta.productId == 43);
+    if (!portaArduino) {
+        throw new Error('O arduino não foi encontrado em nenhuma porta serial');
+    }
 
-    // configura a porta serial com o baud rate especificado
+    // configura a porta serial com o baud rate especificado -- do matheus
     const arduino = new serialport.SerialPort(
         {
-            path: portaCaminho,
+            path: portaArduino.path,
             baudRate: SERIAL_BAUD_RATE
         }
     );
 
+
+
+    // evento quando a porta serial é aberta
+    arduino.on('open', () => {      //troque para {portaCaminho} se o arduino for -- nathalia
+        console.log(`A leitura do arduino foi iniciada na porta ${portaArduino} utilizando Baud Rate de ${SERIAL_BAUD_RATE}`);
+    });
+
     // evento quando a porta serial é aberta
     arduino.on('open', () => {
-        console.log(`A leitura do arduino foi iniciada na porta ${portaCaminho} utilizando Baud Rate de ${SERIAL_BAUD_RATE}`);
+        console.log(`A leitura do arduino foi iniciada na porta ${portaArduino} utilizando Baud Rate de ${SERIAL_BAUD_RATE}`);
     });
 
     // processa os dados recebidos do Arduino

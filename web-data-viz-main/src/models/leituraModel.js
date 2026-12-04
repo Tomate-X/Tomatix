@@ -1,23 +1,18 @@
 var database = require("../database/config");
 
-// Buscar as leituras do dia mais recente, uma por hora
-function buscarLeiturasDoDia(idEstufa) {
+// Buscar últimas leituras de uma estufa (últimas N leituras)
+function buscarUltimasLeituras(idEstufa, limite_linhas) {
   var instrucaoSql = `
-    SELECT
-      DATE_FORMAT(l.dtHora, '%H:00') AS hora,
-      AVG(l.ppfd) AS ppfd,
-      MAX(l.id) AS id
+    SELECT 
+      l.id,
+      l.ppfd,
+      l.dtHora,
+      DATE_FORMAT(l.dtHora, '%H:%i:%s') AS momento_grafico
     FROM LEITURA_LUMINOSIDADE l
       INNER JOIN SENSOR s ON l.fk_sensor = s.id
     WHERE s.fk_estufa = ${idEstufa}
-      AND DATE(l.dtHora) = (
-        SELECT MAX(DATE(l2.dtHora))
-        FROM LEITURA_LUMINOSIDADE l2
-          INNER JOIN SENSOR s2 ON l2.fk_sensor = s2.id
-        WHERE s2.fk_estufa = ${idEstufa}
-      )
-    GROUP BY DATE_FORMAT(l.dtHora, '%H:00')
-    ORDER BY MIN(l.dtHora) ASC
+    ORDER BY l.id DESC
+    LIMIT ${limite_linhas}
   `;
   console.log("Executando a instrução SQL: \n" + instrucaoSql);
   return database.executar(instrucaoSql);
@@ -29,7 +24,7 @@ function buscarLeituraTempoReal(idEstufa) {
     SELECT 
       l.id,
       l.ppfd,
-      DATE_FORMAT(l.dtHora, '%H:00') AS momento_grafico
+      DATE_FORMAT(l.dtHora, '%H:%i:%s') AS momento_grafico
     FROM LEITURA_LUMINOSIDADE l
       INNER JOIN SENSOR s ON l.fk_sensor = s.id
     WHERE s.fk_estufa = ${idEstufa}
@@ -41,7 +36,6 @@ function buscarLeituraTempoReal(idEstufa) {
 }
 
 module.exports = {
-  buscarLeiturasDoDia,
+  buscarUltimasLeituras,
   buscarLeituraTempoReal
 };
-

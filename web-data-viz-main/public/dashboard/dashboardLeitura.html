@@ -215,13 +215,15 @@ var faixasPorFase = {
 // Começa com mudas; a fase real vem da API em carregarTituloEstufa()
 var faixaAtual = faixasPorFase.mudas;
 
-// 1) Busca as leituras do dia mais recente (uma por hora) para montar o gráfico
+// 1) Busca as últimas 24 leituras para montar o gráfico (não agregadas)
 function obterDadosGrafico() {
-    fetch(`/leituras/dia/${idEstufa}`, { cache: 'no-store' })
+    fetch(`/leituras/ultimas/${idEstufa}`, { cache: 'no-store' })
         .then(function (response) {
             if (response.status == 200) {
                 response.json().then(function (resposta) {
                     console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+                    // resposta vem em ordem decrescente (mais recente primeiro) -> inverte
+                    resposta.reverse();
                     plotarGrafico(resposta);
                 });
             } else {
@@ -236,16 +238,13 @@ function obterDadosGrafico() {
 
 // 2) Distribui as leituras no eixo fixo de 24 horas
 function plotarGrafico(resposta) {
-    grafico1.data.labels = horasDoDia;
+    // monta labels/dados com as últimas leituras (momento_grafico e ppfd)
+    grafico1.data.labels = [];
     grafico1.data.datasets[0].data = [];
 
-    for (var i = 0; i < 24; i++) {
-        grafico1.data.datasets[0].data.push(null);
-    }
-
     for (var i = 0; i < resposta.length; i++) {
-        var indice = Number(resposta[i].hora.substring(0, 2));
-        grafico1.data.datasets[0].data[indice] = Number(resposta[i].ppfd);
+        grafico1.data.labels.push(resposta[i].momento_grafico);
+        grafico1.data.datasets[0].data.push(Number(resposta[i].ppfd));
     }
 
     if (resposta.length > 0) {
@@ -300,17 +299,21 @@ function atualizarGrafico() {
                 response.json().then(function (novoRegistro) {
                     var leitura = novoRegistro[0];
 
-                    // só atualiza se for uma leitura nova
-                    if (leitura.id != ultimoIdLeitura) {
-                        ultimoIdLeitura = leitura.id;
-
-                        // cada hora é um ponto: atualiza o índice da hora da leitura
-                        var indice = Number(leitura.momento_grafico.substring(0, 2));
-                        grafico1.data.datasets[0].data[indice] = Number(leitura.ppfd);
+                    // atualiza o gráfico apenas se a leitura for nova (ou com momento diferente)
+                    var ultimoLabel = grafico1.data.labels[grafico1.data.labels.length - 1];
+                    if (!ultimoLabel || leitura.momento_grafico !== ultimoLabel) {
+                        // remove o primeiro e adiciona a nova leitura ao final
+                        if (grafico1.data.labels.length >= 24) {
+                            grafico1.data.labels.shift();
+                            grafico1.data.datasets[0].data.shift();
+                        }
+                        grafico1.data.labels.push(leitura.momento_grafico);
+                        grafico1.data.datasets[0].data.push(Number(leitura.ppfd));
 
                         atualizarLeituraAtual(leitura.ppfd, leitura.id);
                         atualizarLinhas();
                         grafico1.update();
+                        ultimoIdLeitura = leitura.id;
                     }
                 });
             }
@@ -352,7 +355,18 @@ function cadastrarRegistro(tipo, idLeitura) {
             registroServer: tipo,
             fkLeituraServer: idLeitura
         })
-    }).catch(function (erro) {
+    })
+    .then(function (res) {
+        // notifica outras abas/páginas que os registros foram atualizados
+        try {
+            // formato simples: "<idEstufa>|<timestamp>"
+            localStorage.setItem('registros_atualizados', String(idEstufa) + '|' + String(Date.now()));
+        } catch (e) {
+            console.log('Não foi possível notificar outras abas:', e);
+        }
+        return res.json().catch(function(){return null});
+    })
+    .catch(function (erro) {
         console.log(`Erro ao cadastrar registro: ${erro}`);
     });
 }
