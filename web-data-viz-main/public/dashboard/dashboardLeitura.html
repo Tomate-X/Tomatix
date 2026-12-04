@@ -33,13 +33,9 @@
             <a class="menu-buttons" href="estufa.html">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
               Home</a>
-            <a class="menu-buttons" href="dashboardAlertas.html">
+            <a class="menu-buttons" id="linkRegistro" href="dashboardAlertas.html">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-              Registro</a>
-              <div class="menu-buttons" onclick="limparSessao()">
-                <svg xmlns="http://w3.org" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
-                <a>Sair</a>
-            </div>
+              Registro de alertas</a>
             <div class="menu-buttons">
               <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <circle cx="12" cy="12" r="10"></circle>
@@ -47,6 +43,10 @@
   <path d="M12 17h.01"></path>
 </svg>
 <a href="https://sptech-team-l9ifu1dv.atlassian.net/jira/software/projects/SCRUM/form/1" style="text-decoration: none; color: white;">Preciso de <br> Ajuda</a>
+            </div>
+              <div class="menu-buttons" onclick="limparSessao()">
+                <svg xmlns="http://w3.org" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                <a>Sair</a>
             </div>
           </div>
 
@@ -65,17 +65,6 @@
             <h1 id="tituloEstufa">Monitoramento de Luminosidade na Estufa</h1>
             <p id="subtituloEstufa">Luminosidade atual da estufa</p>
          </div>
-        <div class="seletor-estufa">
-            <div class="fases-container">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-leaf"><path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20"/><path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13"/></svg>
-              <select name="fasesTomate" id="fasesTomate" onchange="selecionarFase()">
-                <option value="muda" disabled selected>Selecione uma estufa</option>
-                <option value="muda">Estufa Mudas - #m01es</option>
-                <option value="vegetativa">Estufa Vegetativa - #v01es</option>
-                <option value="reprodutiva">Estufa Reprodutiva - #r01es</option>
-              </select>
-            </div>
-        </div>
         </section>
         
         <!-- Leitura atual (a cor muda pelo JS) -->
@@ -525,8 +514,23 @@ let grafico1 = new Chart(myChart, {
 // pega o id da estufa que veio na URL (dashboardLeitura.html?idEstufa=1)
 var idEstufa = new URLSearchParams(window.location.search).get("idEstufa");
 
+// O link "Registro" do menu abre os alertas da mesma estufa
+if (idEstufa != null) {
+    document.getElementById("linkRegistro").href = `dashboardAlertas.html?idEstufa=${idEstufa}`;
+}
+
 var ultimoIdLeitura = 0;      // guarda o id da última leitura exibida
 var limitePontos = 24;        // quantidade de pontos no gráfico
+
+// Faixas ideais de PPFD por fase (os mesmos valores do legado)
+var faixasPorFase = {
+    mudas:       { criticoBaixo: 45,  alertaBaixo: 69,  alertaAlto: 93,  criticoAlto: 115 },
+    vegetativa:  { criticoBaixo: 115, alertaBaixo: 162, alertaAlto: 185, criticoAlto: 230 },
+    reprodutiva: { criticoBaixo: 175, alertaBaixo: 254, alertaAlto: 347, criticoAlto: 400 }
+};
+
+// Começa com mudas; a fase real vem da API em carregarTituloEstufa()
+var faixaAtual = faixasPorFase.mudas;
 
 // 1) Busca as últimas leituras para montar o gráfico pela primeira vez
 function obterDadosGrafico() {
@@ -579,16 +583,23 @@ function atualizarGrafico() {
                     if (leitura.id != ultimoIdLeitura) {
                         ultimoIdLeitura = leitura.id;
 
-                        // se já está cheio, tira o primeiro ponto
-                        if (grafico1.data.labels.length >= limitePontos) {
-                            grafico1.data.labels.shift();
-                            grafico1.data.datasets[0].data.shift();
+                        var ultimoLabel = grafico1.data.labels[grafico1.data.labels.length - 1];
+
+                        if (ultimoLabel == leitura.momento_grafico) {
+                            // Mesmo minuto: atualiza o último ponto em vez de repetir o rótulo
+                            grafico1.data.datasets[0].data[grafico1.data.datasets[0].data.length - 1] = Number(leitura.ppfd);
+                        } else {
+                            // se já está cheio, tira o primeiro ponto
+                            if (grafico1.data.labels.length >= limitePontos) {
+                                grafico1.data.labels.shift();
+                                grafico1.data.datasets[0].data.shift();
+                            }
+
+                            grafico1.data.labels.push(leitura.momento_grafico);
+                            grafico1.data.datasets[0].data.push(Number(leitura.ppfd));
                         }
 
-                        grafico1.data.labels.push(leitura.momento_grafico);
-                        grafico1.data.datasets[0].data.push(Number(leitura.ppfd));
-
-                        atualizarLeituraAtual(leitura.ppfd,leitura.id);
+                        atualizarLeituraAtual(leitura.ppfd, leitura.id);
                         grafico1.update();
                     }
                 });
@@ -601,7 +612,7 @@ function atualizarGrafico() {
         });
 }
 
-// Atualiza o número grande do card "Leitura atual"
+// Atualiza o número grande do card "Leitura atual" e a cor conforme a fase
 function atualizarLeituraAtual(ppfd, idLeitura) {
 
     let valor = Number(ppfd);
@@ -610,24 +621,16 @@ function atualizarLeituraAtual(ppfd, idLeitura) {
 
     cardLeitura.classList.remove("valor-critico", "valor-alerta", "valor-adequado");
 
-    if (valor <= 45) {
+    if (valor <= faixaAtual.criticoBaixo || valor > faixaAtual.criticoAlto) {
         cardLeitura.classList.add("valor-critico");
         cadastrarRegistro("critico", idLeitura);
 
-    } else if (valor > 45 && valor < 69) {
-        cardLeitura.classList.add("valor-alerta");
-        cadastrarRegistro("cuidado", idLeitura);
-
-    } else if (valor >= 69 && valor < 93) {
+    } else if (valor >= faixaAtual.alertaBaixo && valor < faixaAtual.alertaAlto) {
         cardLeitura.classList.add("valor-adequado");
 
-    } else if (valor >= 93 && valor <= 115) {
+    } else {
         cardLeitura.classList.add("valor-alerta");
         cadastrarRegistro("cuidado", idLeitura);
-
-    } else if (valor > 115) {
-        cardLeitura.classList.add("valor-critico");
-        cadastrarRegistro("critico", idLeitura);
     }
 }
 
@@ -651,16 +654,30 @@ var nomesFase = {
     reprodutiva: "Estufa Reprodutiva"
 };
 
+// Atualiza os textos dos cards de faixa conforme a fase da estufa
+function atualizarTextosFaixas() {
+    faixa1.innerHTML = "<=" + faixaAtual.criticoBaixo;
+    faixa2.innerHTML = "> " + faixaAtual.criticoBaixo + " & <" + faixaAtual.alertaBaixo;
+    faixa3.innerHTML = ">=" + faixaAtual.alertaBaixo + " & <" + faixaAtual.alertaAlto;
+    faixa4.innerHTML = ">=" + faixaAtual.alertaAlto + " & <=" + faixaAtual.criticoAlto;
+    faixa5.innerHTML = "> " + faixaAtual.criticoAlto;
+}
+
 function carregarTituloEstufa() {
-    fetch(`/estufas/buscar/${idEstufa}`, { cache: 'no-store' })
+    return fetch(`/estufas/buscar/${idEstufa}`, { cache: 'no-store' })
         .then(function (response) {
             if (response.status == 200) {
-                response.json().then(function (resposta) {
+                return response.json().then(function (resposta) {
                     var estufa = resposta[0];
                     var nome = nomesFase[estufa.tipoFase] || "Estufa";
 
                     tituloEstufa.innerHTML = `Monitoramento de Luminosidade na ${nome}`;
                     subtituloEstufa.innerHTML = `Luminosidade atual da estufa ${estufa.identificador}`;
+
+                    if (faixasPorFase[estufa.tipoFase] != undefined) {
+                        faixaAtual = faixasPorFase[estufa.tipoFase];
+                    }
+                    atualizarTextosFaixas();
                 });
             } else {
                 console.error('Estufa não encontrada ou erro na API');
@@ -671,8 +688,8 @@ function carregarTituloEstufa() {
         });
 }
 
-// inicia tudo quando a página abre
-carregarTituloEstufa();
-// inicia tudo quando a página abre
-obterDadosGrafico();
+// Inicia o gráfico só depois de saber a fase, para não gerar alerta com faixa errada
+carregarTituloEstufa().then(function () {
+    obterDadosGrafico();
+});
 </script>

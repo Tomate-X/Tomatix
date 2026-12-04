@@ -15,7 +15,7 @@
 
 </head>
 
-<body onload="validarSessao()">
+<body onload="iniciarAlertas()">
 
 <div class="main">
                           <!--Gráfico-->
@@ -32,11 +32,7 @@
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house preview-icon"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
               Home</a>
             <a class="menu-buttons"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock preview-icon"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-              Registro</a>
-              <div class="menu-buttons" onclick="limparSessao()">
-                <svg xmlns="http://w3.org" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
-                <a>Sair</a>
-            </div>
+              Registro de alertas</a>
              <div class="menu-buttons">
               <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <circle cx="12" cy="12" r="10"></circle>
@@ -44,6 +40,10 @@
   <path d="M12 17h.01"></path>
 </svg>
 <a href="https://sptech-team-l9ifu1dv.atlassian.net/jira/software/projects/SCRUM/form/1" style="text-decoration: none; color: white;">Preciso de <br> Ajuda</a>
+            </div>
+              <div class="menu-buttons" onclick="limparSessao()">
+                <svg xmlns="http://w3.org" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                <a>Sair</a>
             </div>
            
           </div>
@@ -62,7 +62,7 @@
           <div class="title-estufas">
             <div style="display: flex; flex-direction: column;gap: 10px;">
               <div style="display: flex; align-items: center; gap: 15px;">
-                <h1>Registro de Alertas da Estufa de Mudas</h1>
+                <h1 id="tituloAlerta">Registro de Alertas</h1>
               </div>
               <p style="font-weight:400; color: rgb(65, 65, 65);">Alertas disparados durante a semana</p>
             </div>
@@ -78,14 +78,11 @@
             </div>
 
             <div class="estufas-container">
-               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-leaf preview-icon "><path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20"/><path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13"/></svg>
-            <select name="estufasTomate" id="estufasTomate" onchange="selecionarestufa()">
-              <option value="" disabled selected>Selecione uma estufa</option>
-              <option value="1">Estufa Mudas - #m01es</option>
-              <option value="2">Estufa Vegetativa - #v01es</option>
-              <option value="3">Estufa Reprodutiva - #r01es</option>
-            </select>
-            </div> 
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-leaf preview-icon"><path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20"/><path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13"/></svg>
+              <select id="estufasTomate" onchange="selecionarEstufa()">
+                <option value="" disabled selected>Selecione uma estufa</option>
+              </select>
+            </div>
           </div>
           </div>
             
@@ -134,129 +131,181 @@
 </html>
 <script>
 const ctx = document.getElementById('myChart');
-// Quantidade de alertas de cuidado
-const vegetativaAlertasCuidado = [2, 4, 3, 2, 1, 2, 1]
-const mudasAlertasCuidado = [2, 4, 1, 2, 1, 2, 1];
-const reprodutivaAlertasCuidado = [2, 4, 1, 2, 3, 2, 1];
-
-// Quantidade de alertas criticos
-const vegetativaAlertasCriticos = [3, 5, 2, 1, 1, 3, 1];
-const mudasAlertasCriticos = [2, 1, 1, 1, 2, 1, 1];
-const reprodutivaAlertasCriticos = [2, 1, 1, 3, 2, 4, 1];
 
 let grafico1 = new Chart(ctx, {
-      type: 'bar',
-      data: {
+    type: 'bar',
+    data: {
         labels: [],
         datasets: [
-          {
-            label: 'Alertas em estado de cuidado',
-            data: [],
-            backgroundColor: 'rgba(226, 181, 44 )',
-            borderColor: 'rgba(226, 181, 44 )',
-            borderWidth: 1
-          },
-          {
-            label: 'Alertas em estado crítico',
-            data: [],
-            backgroundColor: 'rgba(200, 74, 62 )',
-            borderColor: 'rgba(200, 74, 62 )',
-            borderWidth: 1
-          }
+            {
+                label: 'Alertas em estado de cuidado',
+                data: [],
+                backgroundColor: 'rgba(226, 181, 44 )',
+                borderColor: 'rgba(226, 181, 44 )',
+                borderWidth: 1
+            },
+            {
+                label: 'Alertas em estado crítico',
+                data: [],
+                backgroundColor: 'rgba(200, 74, 62 )',
+                borderColor: 'rgba(200, 74, 62 )',
+                borderWidth: 1
+            }
         ]
-      },
-       options: {
-    responsive: true,
-    maintainAspectRatio: false,
-
-    scales: {
-        y: {
-            beginAtZero: true
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            y: {
+                beginAtZero: true
+            }
         }
     }
-}
-  });
+});
 
-  function selecionarestufa() {
-  var idEstufa = estufasTomate.value;
-  carregarKpis(idEstufa);
-  carregarGrafico(idEstufa);
+var nomesFase = {
+    mudas: "Estufa de Mudas",
+    vegetativa: "Estufa Vegetativa",
+    reprodutiva: "Estufa Reprodutiva"
+};
+
+function iniciarAlertas() {
+    validarSessao();
+
+    var idEstufa = new URLSearchParams(window.location.search).get("idEstufa");
+
+    carregarOpcoesEstufas(idEstufa);
+}
+
+// Monta o select com as estufas da empresa do usuário
+function carregarOpcoesEstufas(idEstufa) {
+    var idEmpresa = sessionStorage.ID_EMPRESA;
+
+    fetch(`/estufas/listar/${idEmpresa}`, { cache: 'no-store' })
+        .then(function (resposta) {
+            if (resposta.status == 200) {
+                resposta.json().then(function (estufas) {
+                    estufasTomate.innerHTML = '<option value="" disabled selected>Selecione uma estufa</option>';
+
+                    for (var i = 0; i < estufas.length; i++) {
+                        var estufa = estufas[i];
+                        var nome = nomesFase[estufa.tipoFase] || "Estufa";
+
+                        estufasTomate.innerHTML += `<option value="${estufa.id}">${nome} - ${estufa.identificador}</option>`;
+                    }
+
+                    // Veio de um card com ?idEstufa=...
+                    if (idEstufa != null && idEstufa != "null") {
+                        estufasTomate.value = idEstufa;
+                    }
+
+                    // Sem id na URL, começa na primeira estufa da lista
+                    if (estufasTomate.value == "" && estufas.length > 0) {
+                        estufasTomate.value = estufas[0].id;
+                    }
+
+                    selecionarEstufa();
+                });
+            } else {
+                tituloAlerta.innerHTML = "Registro de Alertas";
+
+                kpi_total.innerHTML = 0;
+                kpi_cuidado.innerHTML = 0;
+                kpi_critico.innerHTML = 0;
+
+                grafico1.data.labels = [];
+                grafico1.data.datasets[0].data = [];
+                grafico1.data.datasets[1].data = [];
+                grafico1.update();
+            }
+        })
+        .catch(function (erro) {
+            console.log("Erro ao carregar estufas: ", erro);
+        });
+}
+
+// Chamado pelo onchange do select (e também no carregamento inicial)
+function selecionarEstufa(idEstufa) {
+    if (idEstufa == undefined) {
+        idEstufa = estufasTomate.value;
+    }
+
+    if (idEstufa == null || idEstufa == "" || idEstufa == "null") {
+        return;
+    }
+
+    carregarEstufa(idEstufa);
+    carregarKpis(idEstufa);
+    carregarGrafico(idEstufa);
+}
+
+function carregarEstufa(idEstufa) {
+    fetch(`/estufas/buscar/${idEstufa}`, { cache: 'no-store' })
+        .then(function (resposta) {
+            if (resposta.status == 200) {
+                resposta.json().then(function (json) {
+                    var estufa = json[0];
+                    var nome = nomesFase[estufa.tipoFase] || "Estufa";
+                    tituloAlerta.innerHTML = `Registro de Alertas da ${nome}`;
+                });
+            }
+        })
+        .catch(function (erro) {
+            console.log("Erro ao carregar estufa: ", erro);
+        });
 }
 
 function carregarKpis(idEstufa) {
-  fetch(`/registros/kpis/${idEstufa}`)
-    .then(function (resposta) {
-      if (resposta.status == 200) {
-        resposta.json().then(function (json) {
-          kpi_total.innerHTML = json[0].total;
-          kpi_cuidado.innerHTML = json[0].cuidado;
-          kpi_critico.innerHTML = json[0].critico;
+    fetch(`/registros/kpis/${idEstufa}`)
+        .then(function (resposta) {
+            if (resposta.status == 200) {
+                resposta.json().then(function (json) {
+                    kpi_total.innerHTML = json[0].total;
+                    kpi_cuidado.innerHTML = json[0].cuidado;
+                    kpi_critico.innerHTML = json[0].critico;
+                });
+            } else {
+                // 204 = sem dados: zera os KPIs
+                kpi_total.innerHTML = 0;
+                kpi_cuidado.innerHTML = 0;
+                kpi_critico.innerHTML = 0;
+            }
+        })
+        .catch(function (erro) {
+            console.log("Erro ao carregar KPIs: ", erro);
         });
-      } else {
-        // 204 = sem dados: zera os KPIs
-        kpi_total.innerHTML = 0;
-        kpi_cuidado.innerHTML = 0;
-        kpi_critico.innerHTML = 0;
-      }
-    })
-    .catch(function (erro) {
-      console.log("Erro ao carregar KPIs: ", erro);
-    });
 }
 
 function carregarGrafico(idEstufa) {
-  fetch(`/registros/semana/${idEstufa}`)
-    .then(function (resposta) {
-      if (resposta.status == 200) {
-        resposta.json().then(function (json) {
-          var dias = [];
-          var cuidado = [];
-          var critico = [];
+    fetch(`/registros/semana/${idEstufa}`)
+        .then(function (resposta) {
+            if (resposta.status == 200) {
+                resposta.json().then(function (json) {
+                    var dias = [];
+                    var cuidado = [];
+                    var critico = [];
 
-          for (var i = 0; i < json.length; i++) {
-            dias.push(json[i].dia);
-            cuidado.push(json[i].cuidado);
-            critico.push(json[i].critico);
-          }
+                    for (var i = 0; i < json.length; i++) {
+                        dias.push(json[i].dia);
+                        cuidado.push(json[i].cuidado);
+                        critico.push(json[i].critico);
+                    }
 
-          grafico1.data.labels = dias;
-          grafico1.data.datasets[0].data = cuidado;
-          grafico1.data.datasets[1].data = critico;
-          grafico1.update();
+                    grafico1.data.labels = dias;
+                    grafico1.data.datasets[0].data = cuidado;
+                    grafico1.data.datasets[1].data = critico;
+                    grafico1.update();
+                });
+            } else {
+                grafico1.data.labels = [];
+                grafico1.data.datasets[0].data = [];
+                grafico1.data.datasets[1].data = [];
+                grafico1.update();
+            }
+        })
+        .catch(function (erro) {
+            console.log("Erro ao carregar gráfico: ", erro);
         });
-      } else {
-        grafico1.data.labels = [];
-        grafico1.data.datasets[0].data = [];
-        grafico1.data.datasets[1].data = [];
-        grafico1.update();
-      }
-    })
-    .catch(function (erro) {
-      console.log("Erro ao carregar gráfico: ", erro);
-    });
-}
-// function selecionarestufa(){
-//   const estufa = estufasTomate.value
-//   console.log(estufa)
-
-//   if(estufa =='muda'){
-//     grafico1.data.datasets[0].data = mudasAlertasCuidado
-//     grafico1.data.datasets[1].data = mudasAlertasCriticos
-//     grafico1.update()
-//   }
-//   if(estufa == 'vegetativa'){
-//     grafico1.data.datasets[0].data = vegetativaAlertasCuidado
-//     grafico1.data.datasets[1].data = vegetativaAlertasCriticos
-//     grafico1.update()
-//   }
-//   if(estufa == 'reprodutiva'){
-//     grafico1.data.datasets[0].data = reprodutivaAlertasCuidado
-//     grafico1.data.datasets[1].data = reprodutivaAlertasCriticos
-//     grafico1.update()
-    
-//   }
-// }
-function buscarTipo(){
-  fetch(`/registros/${idEstufa}`)
 }
 </script>

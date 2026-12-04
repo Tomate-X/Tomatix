@@ -53,9 +53,7 @@ function cadastrar(registro, fkLeitura) {
         INSERT INTO REGISTRO (registro, fk_leitura)
         SELECT '${registro}', ${fkLeitura}
         FROM DUAL
-        WHERE NOT EXISTS (
-            SELECT 1 FROM REGISTRO WHERE fk_leitura = ${fkLeitura}
-        );
+        WHERE (SELECT COUNT(*) FROM REGISTRO WHERE fk_leitura = ${fkLeitura}) = 0;
     `;
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);

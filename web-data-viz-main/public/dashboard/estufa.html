@@ -10,7 +10,7 @@
     <script src="../js/sessao.js"></script>
     <script src="./../js/alerta.js"></script> 
 </head>
-<body onload="validarSessao(), carregarEstufas()">
+<body onload="validarSessao(); carregarEstufas()">
 
     <!-- Container Pai da Dashboard -->
     <div class="dashboard" style="background-color: #F4F6F2;">
@@ -31,10 +31,6 @@
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock preview-icon"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
               Registro de alertas
             </a>
-            <div class="menu-buttons" onclick="limparSessao()">
-                <svg xmlns="http://w3.org" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
-                <a>Sair</a>
-            </div>
              <div class="menu-buttons">
               <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <circle cx="12" cy="12" r="10"></circle>
@@ -42,6 +38,10 @@
   <path d="M12 17h.01"></path>
 </svg>
 <a href="https://sptech-team-l9ifu1dv.atlassian.net/jira/software/projects/SCRUM/form/1" style="text-decoration: none; color: white;">Preciso de <br> Ajuda</a>
+            </div>
+            <div class="menu-buttons" onclick="limparSessao()">
+                <svg xmlns="http://w3.org" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                <a>Sair</a>
             </div>
           </div>
 
@@ -84,6 +84,32 @@
 </body>
 </html>
 <script>
+    // Faixas ideais de PPFD por fase (os mesmos valores do legado)
+    var faixasPorFase = {
+        mudas:       { criticoBaixo: 45,  alertaBaixo: 69,  alertaAlto: 93,  criticoAlto: 115 },
+        vegetativa:  { criticoBaixo: 115, alertaBaixo: 162, alertaAlto: 185, criticoAlto: 230 },
+        reprodutiva: { criticoBaixo: 175, alertaBaixo: 254, alertaAlto: 347, criticoAlto: 400 }
+    };
+
+    // Retorna "adequado", "cuidado" ou "critico" para a leitura atual
+    function classificarPPFD(ppfd, fase) {
+        var faixa = faixasPorFase[fase];
+
+        if (faixa == undefined) {
+            return null;
+        }
+
+        if (ppfd <= faixa.criticoBaixo || ppfd > faixa.criticoAlto) {
+            return "critico";
+        }
+
+        if (ppfd < faixa.alertaBaixo || ppfd >= faixa.alertaAlto) {
+            return "cuidado";
+        }
+
+        return "adequado";
+    }
+
     function carregarEstufas() {
     var idEmpresa = sessionStorage.ID_EMPRESA;
 
@@ -109,15 +135,45 @@
                                         <h4>${estufa.identificador}</h4>
                                     </div>
                                 </div>
-                                <span class="card card--mudas">${estufa.tipoFase}</span>
+                                <span id="badgeEstufa${estufa.id}" class="card card--sem-leitura">${estufa.tipoFase}</span>
                             </a>
                         </div>
                     `;
+                }
+
+                // Depois de montar os cards, busca a última leitura de cada estufa
+                // para pintar o selo com a cor do estado atual.
+                for (var i = 0; i < estufas.length; i++) {
+                    carregarStatusEstufa(estufas[i]);
                 }
             });
         })
         .catch(function (erro) {
             console.log(erro);
+        });
+}
+
+function carregarStatusEstufa(estufa) {
+    fetch(`/leituras/tempo-real/${estufa.id}`, { cache: 'no-store' })
+        .then(function (resposta) {
+            if (resposta.status == 200) {
+                resposta.json().then(function (json) {
+                    var leitura = json[0];
+                    var status = classificarPPFD(Number(leitura.ppfd), estufa.tipoFase);
+                    var badge = document.getElementById(`badgeEstufa${estufa.id}`);
+
+                    if (status == "critico") {
+                        badge.className = "card card--critico";
+                    } else if (status == "cuidado") {
+                        badge.className = "card card--alerta";
+                    } else {
+                        badge.className = "card card--adequado";
+                    }
+                });
+            }
+        })
+        .catch(function (erro) {
+            console.log("Erro ao carregar status da estufa: ", erro);
         });
 }
 </script>

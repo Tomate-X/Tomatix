@@ -501,4 +501,29 @@ color: #6F7D73;
     font-size: 17px;
 }
 
+/* Selo do card com a cor do estado atual da estufa */
+.card--adequado {
+    background-color: var(--cor-mudas);
+    color: white;
+    font-size: 17px;
+}
+
+.card--alerta {
+    background-color: var(--cor-vegetativa);
+    color: white;
+    font-size: 17px;
+}
+
+.card--critico {
+    background-color: var(--cor-frutificacao);
+    color: white;
+    font-size: 17px;
+}
+
+.card--sem-leitura {
+    background-color: #9ca3af;
+    color: white;
+    font-size: 17px;
+}
+
 

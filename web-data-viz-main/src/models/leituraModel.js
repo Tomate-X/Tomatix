@@ -7,7 +7,7 @@ function buscarUltimasLeituras(idEstufa, limite_linhas) {
       l.id,
       l.ppfd,
       l.dtHora,
-      DATE_FORMAT(l.dtHora, '%H:%i:%s') AS momento_grafico
+      DATE_FORMAT(l.dtHora, '%d/%m %H:%i') AS momento_grafico
     FROM LEITURA_LUMINOSIDADE l
       INNER JOIN SENSOR s ON l.fk_sensor = s.id
     WHERE s.fk_estufa = ${idEstufa}
@@ -24,7 +24,7 @@ function buscarLeituraTempoReal(idEstufa) {
     SELECT 
       l.id,
       l.ppfd,
-      DATE_FORMAT(l.dtHora, '%H:%i:%s') AS momento_grafico
+      DATE_FORMAT(l.dtHora, '%d/%m %H:%i') AS momento_grafico
     FROM LEITURA_LUMINOSIDADE l
       INNER JOIN SENSOR s ON l.fk_sensor = s.id
     WHERE s.fk_estufa = ${idEstufa}

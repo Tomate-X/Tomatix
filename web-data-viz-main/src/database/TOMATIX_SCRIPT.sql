@@ -1,6 +1,6 @@
-create database tomatix_local;
+create database tomatix;
 
-use tomatix_local;
+use tomatix;
 
 
 CREATE TABLE EMPRESA(

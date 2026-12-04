@@ -241,7 +241,8 @@ margin: 0;
 .lucide-calendar{
     width: 20px;
 }
-#select-data{
+#select-data,
+#estufasTomate{
     padding: 10px 10px;
     border: none;
     font-size: 12px;
