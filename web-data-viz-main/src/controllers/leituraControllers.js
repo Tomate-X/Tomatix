@@ -1,10 +1,9 @@
 var leituraModel = require("../models/leituraModel");
 
-function buscarUltimasLeituras(req, res) {
-    const limite_linhas = 24; // pegamos 24 pois lemos PPFD por hora
+function buscarLeiturasDoDia(req, res) {
     var idEstufa = req.params.idEstufa;
 
-    leituraModel.buscarUltimasLeituras(idEstufa, limite_linhas)
+    leituraModel.buscarLeiturasDoDia(idEstufa)
     .then(function (resultado) {
         if (resultado.length > 0){
             res.status(200).json(resultado);
@@ -13,11 +12,10 @@ function buscarUltimasLeituras(req, res) {
         }
     })
     .catch(function (erro) {
-        console.log(erro) 
-            console.log("Erro ao buscar leituras ", erro.sqlMessage);
+        console.log(erro)
+            console.log("Erro ao buscar leituras do dia ", erro.sqlMessage);
             res.status(500).json(erro.sqlMessage);
     });
-
 }
 
 function buscarLeiturasTempoReal(req, res) {
@@ -39,7 +37,7 @@ function buscarLeiturasTempoReal(req, res) {
 }
 
 module.exports = {
-    buscarUltimasLeituras,
+    buscarLeiturasDoDia,
     buscarLeiturasTempoReal
 };
 

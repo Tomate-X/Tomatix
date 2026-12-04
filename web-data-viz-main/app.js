@@ -44,8 +44,6 @@ app.use("/empresas", empresasRouter);
 app.use("/leituras", leiturasRouter);
 app.use("/registros", registrosRouter);
 app.use("/contatos", contatosRouter)
-
-app.use("/registros", registrosRouter);  
 app.use("/estufas", estufasRouter)
 
 

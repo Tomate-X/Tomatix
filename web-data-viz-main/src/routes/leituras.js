@@ -3,9 +3,9 @@
 
     var leituraController = require ("../controllers/leituraControllers");
 
-    //últimas X leituras
-    router.get("/ultimas/:idEstufa", function (req, res) {
-        leituraController.buscarUltimasLeituras(req, res);
+    // leituras do dia mais recente, uma por hora
+    router.get("/dia/:idEstufa", function (req, res) {
+        leituraController.buscarLeiturasDoDia(req, res);
     });
 
     router.get("/tempo-real/:idEstufa", function (req, res) {

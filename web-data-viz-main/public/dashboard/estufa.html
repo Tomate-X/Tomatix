@@ -8,7 +8,6 @@
     
     <!--Scripts necessários para o funcionamento da dashboard-->
     <script src="../js/sessao.js"></script>
-    <script src="./../js/alerta.js"></script> 
 </head>
 <body onload="validarSessao(); carregarEstufas()">
 
@@ -122,7 +121,7 @@
 
             resposta.json().then(function (estufas) {
                 listaEstufas.innerHTML = "";
-                console.log(estufas)
+
                 for (var i = 0; i < estufas.length; i++) {
                     var estufa = estufas[i];
 
