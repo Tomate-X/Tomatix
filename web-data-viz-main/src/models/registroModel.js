@@ -47,8 +47,24 @@ function buscarTipoDeEstufa(idEstufa){
     return database.executar(instrucaoSql);
 }
 
+// Só insere se essa leitura ainda não tiver registro (evita duplicar ao recarregar a página)
+function cadastrar(registro, fkLeitura) {
+    var instrucaoSql = `
+        INSERT INTO REGISTRO (registro, fk_leitura)
+        SELECT '${registro}', ${fkLeitura}
+        FROM DUAL
+        WHERE NOT EXISTS (
+            SELECT 1 FROM REGISTRO WHERE fk_leitura = ${fkLeitura}
+        );
+    `;
+
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}  
+
 module.exports = {
     buscarKpis,
     buscarAlertasPorDia,
-    buscarTipoDeEstufa
+    buscarTipoDeEstufa,
+    cadastrar
 };

@@ -242,12 +242,12 @@ body {
 
 /* ===== Gráfico ===== */
 .res {
-    height: 40vh;
+    height: 45vh;
 }
 
 .metricas{
     border: solid 1px gray;
-    border-radius: 5px;
+    border-radius: 10px 10px 0px 0px;
     padding: 10px;
 
 }

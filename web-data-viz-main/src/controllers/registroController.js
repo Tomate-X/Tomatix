@@ -62,8 +62,30 @@ function buscarTipoDeEstufa(){
     }
 }
 
+function cadastrar(req, res) {
+    var registro = req.body.registroServer;
+    var fkLeitura = req.body.fkLeituraServer;
+
+    if (registro == undefined) {
+        res.status(400).send("O registro está indefinido!");
+    } else if (fkLeitura == undefined) {
+        res.status(400).send("O id da leitura está indefinido!");
+    } else {
+        registroModel.cadastrar(registro, fkLeitura)
+            .then(function (resultado) {
+                console.log('Registro inserido com sucesso' + resultado)
+                res.status(201).json(resultado);
+            }).catch(function (erro) {
+                console.log(erro);
+                console.log("Houve um erro ao cadastrar o registro: ", erro.sqlMessage);
+                res.status(500).json(erro.sqlMessage);
+            });
+    }
+}
+
 module.exports = {
     buscarKpis,
     buscarAlertasPorDia,
-    buscarTipoDeEstufa
+    buscarTipoDeEstufa,
+    cadastrar
 };

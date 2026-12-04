@@ -11,4 +11,8 @@ router.get("/semana/:idEstufa", function (req, res) {
     registroController.buscarAlertasPorDia(req, res);
 });
 
+router.post("/cadastrar", function (req, res) {
+    registroController.cadastrar(req, res);
+});
+
 module.exports = router;

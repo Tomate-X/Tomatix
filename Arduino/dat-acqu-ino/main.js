@@ -65,9 +65,9 @@ const serial = async (
         const valores = data.split(';');
         const sensorAnalogico = parseFloat(valores[1]);
 
-        const valorReproducao = sensorAnalogico + Math.random() * 20;
-        const valorVegetativa = sensorAnalogico -200;
-        const valorMudas = sensorAnalogico -400;
+        const valorReproducao = sensorAnalogico;
+        const valorVegetativa = sensorAnalogico + Math.random() * 30;
+        const valorMudas = sensorAnalogico - Math.random() * 50 ;
 
         // armazena os valores dos sensores nos arrays correspondentes
         valoresReproducao.push(valorReproducao);

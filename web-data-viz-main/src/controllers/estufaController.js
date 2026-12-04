@@ -23,6 +23,28 @@ function buscarPorEmpresa(req, res) {
     }
 }
 
+function buscarPorId(req, res) {
+    var idEstufa = req.params.idEstufa;
+
+    if (idEstufa == undefined) {
+        res.status(400).send("O id da estufa está indefinido!");
+    } else {
+        estufaModel.buscarPorId(idEstufa)
+            .then(function (resultado) {
+                if (resultado.length > 0) {
+                    res.status(200).json(resultado);
+                } else {
+                    res.status(204).send("Nenhuma estufa encontrada!");
+                }
+            }).catch(function (erro) {
+                console.log(erro);
+                console.log("Houve um erro ao buscar a estufa: ", erro.sqlMessage);
+                res.status(500).json(erro.sqlMessage);
+            });
+    }
+}
+
 module.exports = {
-    buscarPorEmpresa
+    buscarPorEmpresa,
+    buscarPorId
 };

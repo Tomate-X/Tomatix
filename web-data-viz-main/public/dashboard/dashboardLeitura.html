@@ -61,10 +61,10 @@
       <!-- Conteúdo principal -->
       <div class="dashboard-content">
         <section style="display: flex; align-items: center; justify-content: space-between;">
-            <div class="divH1">
-          <h1>Monitoramento de Luminosidade na Estufa de Mudas</h1>
-          <p>Luminosiade atual da estufa</p>
-        </div>
+          <div class="divH1">
+            <h1 id="tituloEstufa">Monitoramento de Luminosidade na Estufa</h1>
+            <p id="subtituloEstufa">Luminosidade atual da estufa</p>
+         </div>
         <div class="seletor-estufa">
             <div class="fases-container">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-leaf"><path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20"/><path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13"/></svg>
@@ -92,7 +92,7 @@
       <h4 class="metricas">Métricas de Controle</h4>
         <!-- Faixas de PPFD (textos preenchidos pelo JS) -->
         <div class="faixas">
-          <div class="faixa faixa-critico">
+          <div class="faixa faixa-critico" style="border-radius: 0px 0px 0px 10px;">
             <p class="faixa-nome">Crítico abaixo</p>
             <p class="faixa-valor" id="faixa1"> <= 45</p>
             <p class="faixa-nome">PPFD</p>
@@ -112,7 +112,7 @@
             <p class="faixa-valor" id="faixa4">>=93 & <=115 </p>
             <p class="faixa-nome">PPFD</p>
           </div>
-          <div class="faixa faixa-critico">
+          <div class="faixa faixa-critico" style="border-radius: 0px 0px 10px 0px;">
             <p class="faixa-nome">Crítico elevado</p>
             <p class="faixa-valor" id="faixa5">>115 </p>
             <p class="faixa-nome">PPFD</p>
@@ -133,6 +133,7 @@
 
 </html>
 <script>
+    
 // // Os ids do HTML já viram variáveis globais (igual ao fasesTomate)
 // let div_result1 = faixa1;
 // let div_result2 = faixa2;
@@ -520,7 +521,8 @@ let grafico1 = new Chart(myChart, {
 
 //     }
 
-    // pega o id da estufa que veio na URL (dashboardLeitura.html?idEstufa=1)
+
+// pega o id da estufa que veio na URL (dashboardLeitura.html?idEstufa=1)
 var idEstufa = new URLSearchParams(window.location.search).get("idEstufa");
 
 var ultimoIdLeitura = 0;      // guarda o id da última leitura exibida
@@ -558,7 +560,7 @@ function plotarGrafico(resposta) {
 
     var ultima = resposta[resposta.length - 1];
     ultimoIdLeitura = ultima.id;
-    atualizarLeituraAtual(ultima.ppfd);
+    atualizarLeituraAtual(ultima.ppfd, ultima.id);
 
     grafico1.update();
 
@@ -586,7 +588,7 @@ function atualizarGrafico() {
                         grafico1.data.labels.push(leitura.momento_grafico);
                         grafico1.data.datasets[0].data.push(Number(leitura.ppfd));
 
-                        atualizarLeituraAtual(leitura.ppfd);
+                        atualizarLeituraAtual(leitura.ppfd,leitura.id);
                         grafico1.update();
                     }
                 });
@@ -600,45 +602,77 @@ function atualizarGrafico() {
 }
 
 // Atualiza o número grande do card "Leitura atual"
-function atualizarLeituraAtual(ppfd) {
+function atualizarLeituraAtual(ppfd, idLeitura) {
 
     let valor = Number(ppfd);
 
-    // Atualiza o número na tela
     leituraValor.innerHTML = valor.toFixed(1).replace(".", ",");
 
-    // Remove as cores anteriores
-    cardLeitura.classList.remove(
-        "valor-critico",
-        "valor-alerta",
-        "valor-adequado"
-    );
+    cardLeitura.classList.remove("valor-critico", "valor-alerta", "valor-adequado");
 
-    // Verifica em qual faixa o valor se encontra
     if (valor <= 45) {
-
         cardLeitura.classList.add("valor-critico");
+        cadastrarRegistro("critico", idLeitura);
 
     } else if (valor > 45 && valor < 69) {
-
         cardLeitura.classList.add("valor-alerta");
+        cadastrarRegistro("cuidado", idLeitura);
 
     } else if (valor >= 69 && valor < 93) {
-
         cardLeitura.classList.add("valor-adequado");
 
     } else if (valor >= 93 && valor <= 115) {
-
         cardLeitura.classList.add("valor-alerta");
+        cadastrarRegistro("cuidado", idLeitura);
 
     } else if (valor > 115) {
-
         cardLeitura.classList.add("valor-critico");
-
+        cadastrarRegistro("critico", idLeitura);
     }
-
 }
 
+function cadastrarRegistro(tipo, idLeitura) {
+    fetch("/registros/cadastrar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            registroServer: tipo,
+            fkLeituraServer: idLeitura
+        })
+    }).catch(function (erro) {
+        console.log(`Erro ao cadastrar registro: ${erro}`);
+    });
+}
+
+// Nome exibido para cada tipo de estufa (valores iguais ao CHECK da tabela ESTUFA)
+var nomesFase = {
+    mudas: "Estufa de Mudas",
+    vegetativa: "Estufa Vegetativa",
+    reprodutiva: "Estufa Reprodutiva"
+};
+
+function carregarTituloEstufa() {
+    fetch(`/estufas/buscar/${idEstufa}`, { cache: 'no-store' })
+        .then(function (response) {
+            if (response.status == 200) {
+                response.json().then(function (resposta) {
+                    var estufa = resposta[0];
+                    var nome = nomesFase[estufa.tipoFase] || "Estufa";
+
+                    tituloEstufa.innerHTML = `Monitoramento de Luminosidade na ${nome}`;
+                    subtituloEstufa.innerHTML = `Luminosidade atual da estufa ${estufa.identificador}`;
+                });
+            } else {
+                console.error('Estufa não encontrada ou erro na API');
+            }
+        })
+        .catch(function (error) {
+            console.error(`Erro ao buscar estufa: ${error.message}`);
+        });
+}
+
+// inicia tudo quando a página abre
+carregarTituloEstufa();
 // inicia tudo quando a página abre
 obterDadosGrafico();
 </script>
